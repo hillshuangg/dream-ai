@@ -288,7 +288,7 @@ let motion = !calm.matches;
   draw();
 }
 
-/* ---- 4. Why Dream AI: one alternative at a time ---- */
+/* ---- 4. Why Dreamshot: one alternative at a time ---- */
 {
   const THEM = [
     ['Hiring someone', 'M8 56H512', '150 14 0 14 0 14 0 14 0 14 90 14 0 14 0 14 0 14 400', ['A photographer or designer', 'When they can fit you in', 'A fee for each job', 'It’s one big launch']],

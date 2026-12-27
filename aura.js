@@ -1,4 +1,4 @@
-/* The Dream AI aura: a haze that gathers into the logo, loosens, drifts away and gathers again.
+/* The Dreamshot aura: a haze that gathers into the logo, loosens, drifts away and gathers again.
    The logo is turned into a distance field once, then a small shader bends and softens it. */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

@@ -181,7 +181,7 @@ section { padding-block: var(--section); position: relative; scroll-margin-top: 
 .choose button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; border-radius: var(--r2); background: #fff; font-weight: 500; box-shadow: var(--lift); transition: translate .2s, box-shadow .2s; } .choose button:has(img) { padding-left: 6px; } .choose button:hover { translate: 0 -2px; }
 .choose button img { width: 36px; height: 36px; border-radius: var(--r1); } .choose button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--blue); color: var(--blue); }
 
-/* ---------- The Dream AI look: frosted frame, white desk inside, the logo as haze behind ---------- */
+/* ---------- The Dreamshot look: frosted frame, white desk inside, the logo as haze behind ---------- */
 .glass { padding: 10px; border-radius: var(--r3); background: linear-gradient(135deg, rgb(255 255 255 / .66), rgb(255 255 255 / .3) 45%, rgb(255 255 255 / .55)); backdrop-filter: blur(22px) saturate(1.6); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 0 0 1px rgb(43 97 209 / .1), 0 34px 70px -34px rgb(24 62 130 / .42); }
 .haze-r, .haze-l { isolation: isolate; overflow: clip; }
 .haze-r::before, .haze-l::before { content: ""; position: absolute; z-index: -1; top: 50%; width: min(1150px, 120vw); aspect-ratio: 1373/1320; translate: 0 -50%; background: url(img/haze.svg) center/contain no-repeat; opacity: .5; pointer-events: none; }
@@ -247,7 +247,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 .tips button { min-height: 44px; padding: 0 14px; border-radius: var(--r2); background: #fff; font-weight: 500; box-shadow: var(--lift); }
 .tips button[aria-pressed=true] { background: var(--ink); color: var(--white); }
 
-/* ---------- Why Dream AI ---------- */
+/* ---------- Why Dreamshot ---------- */
 .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 .reasons article { padding: 10px 10px 26px; border-radius: var(--r3); background: rgb(255 255 255 / .72); backdrop-filter: blur(22px) saturate(1.6); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .9), 0 0 0 1px rgb(43 97 209 / .08), 0 30px 60px -36px rgb(24 62 130 / .4); } .reasons :is(h3, p) { padding-inline: 14px; } .reasons h3 { margin-top: 22px; font-size: var(--t4); letter-spacing: -.035em; line-height: 1.2; } .reasons article > p { margin-top: 8px; color: var(--muted); }
 .reasons article > div { height: 220px; border-radius: var(--r2); background: linear-gradient(150deg, #cbdcfd, #e9f1ff); display: flex; align-items: center; justify-content: center; }
