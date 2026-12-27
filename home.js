@@ -1,24 +1,5 @@
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const press = (all, on) => all.forEach(b => b.setAttribute('aria-pressed', b === on));
-
-/* ---- Links to pages that this homepage preview doesn't include ---- */
-const toast = $('.toast'); let toastT;
-const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3000); };
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="/"]'); if (a) { e.preventDefault(); say('That page isn’t part of this homepage preview.'); } });
-const top_ = $('.top'), bar = () => top_.classList.toggle('solid', scrollY > 12); addEventListener('scroll', bar, { passive: true }); bar();
-/* the menu shows where you are */
-{ const links = $$('.top nav a'); const io = new IntersectionObserver(es => es.forEach(e => { const a = links.find(a => a.hash === '#' + e.target.id); e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54%' }); links.forEach(a => io.observe($(a.hash))); }
-$$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover()));
-$$('.aura-pause').forEach((b, _, all) => b.addEventListener('click', () => {   // one switch for all motion, within reach wherever something moves
-  const held = b.getAttribute('aria-pressed') !== 'true';
-  $$('.aura, .aurora').forEach(c => c.aura?.hold(held)); motion = !held; document.documentElement.classList.toggle('held', held); document.dispatchEvent(new Event('motion'));
-  all.forEach(x => { x.setAttribute('aria-pressed', held); x.setAttribute('aria-label', held ? 'Play the motion' : 'Pause the motion'); });
-}));
-
+/* The homepage only. Needs system.js first. */
 /* ---- 1. Hero: the prompt box ---- */
-let motion = !calm.matches;
 {
   // ---- What the box can do. Launch is photos only. ----
   // The Preview switch at the bottom of the page shows the same box after launch. Add ?preview to the address to see it.
@@ -67,7 +48,7 @@ let motion = !calm.matches;
     if (!motion) { line.textContent = s; return lift(); }
     if (ghost.classList.contains('off') || document.activeElement === ta) { lift(); return void (timer = setTimeout(() => type(n), 500)); }
     line.textContent = s.slice(0, n); lift(id);
-    if (n < s.length) timer = setTimeout(() => type(n + 1), 38); else if (says.length > 1) timer = setTimeout(() => { at++; type(1); }, document.body.classList.contains('a') ? 5200 : 2600);
+    if (n < s.length) timer = setTimeout(() => type(n + 1), 38); else if (says.length > 1) timer = setTimeout(() => { at++; type(1); }, 2600);
   };
   document.addEventListener('motion', () => type(line.textContent.length));
 
@@ -233,7 +214,7 @@ let motion = !calm.matches;
   const show = (name, focus) => {
     $$('button', tags).forEach(b => b.setAttribute('aria-pressed', b.dataset.tag === name)); const all = name === 'All'; grid.classList.toggle('few', !all); grid.style.setProperty('--n', all ? 5 : SETS[name].length);
     grid.replaceChildren(...(all ? Object.entries(SETS).map(([n, set]) => { const b = el(`<button type="button" aria-label="See ${n} examples">${pic(set[0])}<span>${n}</span></button>`); b.addEventListener('click', () => show(n, true)); return b; })
-      : SETS[name].map(x => { const d = el(`<article>${pic(x)}<h3>${x[1]}</h3><button type="button" class="btn light" aria-label="Use this idea: ${x[1]}">Use this idea</button></article>`); $('button', d).addEventListener('click', () => document.dispatchEvent(new CustomEvent('use-words', { detail: { words: x[2] } }))); return d; })));
+      : SETS[name].map(x => { const d = el(`<article>${pic(x)}<h3>${x[1]}</h3><button type="button" class="btn small" aria-label="Use this idea: ${x[1]}">Use this idea</button></article>`); $('button', d).addEventListener('click', () => document.dispatchEvent(new CustomEvent('use-words', { detail: { words: x[2] } }))); return d; })));
     const t = $(`[data-tag="${name}"]`, tags); tags.scrollTo?.({ left: t.offsetLeft - 20, behavior: calm.matches ? 'auto' : 'smooth' }); if (focus) t.focus({ preventScroll: true });
   };
   tags.append(...names.map(n => { const b = el(`<button type="button" data-tag="${n}" aria-pressed="false">${n}</button>`); b.addEventListener('click', () => show(n)); return b; })); show('All');
@@ -248,7 +229,7 @@ let motion = !calm.matches;
   ], PACKS = [{ p: 10, c: 33, e: 30, h: '/account?pack=starter#credits', n: 'Small pack' }, { p: 25, c: 91, e: 27, h: '/account?pack=creator#credits', n: 'Medium pack' }, { p: 50, c: 200, e: 25, h: '/account?pack=pro#credits', n: 'Large pack' }];
   const box = $('.plans'), note = $('[data-paynote]');
   const card = (d, mode, i) => {
-    const month = mode === 'month', a = el(`<article class="plan${month && i === 1 ? ' mid' : ''}"><div class="plan-top"><h3>${d.n}</h3>${d.sizes ? `<div class="seg" role="radiogroup" aria-label="Dream Max size">${d.sizes.map((s, k) => `<label><input type="radio" name="max" value="${k}"${k ? '' : ' checked'}>$${s.p}</label>`).join('')}</div>` : ''}</div><p class="cost"></p><p class="count"></p><p class="perk"></p><a class="btn${month && i === 1 ? '' : ' light'}" href="${d.h}">${month ? `Start with ${d.n}` : `Buy for $${d.p}`}</a></article>`);
+    const month = mode === 'month', a = el(`<article class="plan card${month && i === 1 ? ' mid' : ''}"><div class="plan-top"><h3>${d.n}</h3>${d.sizes ? `<div class="seg" role="radiogroup" aria-label="Dream Max size">${d.sizes.map((s, k) => `<label><input type="radio" name="max" value="${k}"${k ? '' : ' checked'}>$${s.p}</label>`).join('')}</div>` : ''}</div><p class="cost"></p><p class="count"></p><p class="perk"></p><a class="btn${month && i === 1 ? '' : ' light'}" href="${d.h}">${month ? `Start with ${d.n}` : `Buy for $${d.p}`}</a></article>`);
     const fill = s => { $('.cost', a).innerHTML = `$${s.p} <small>${month ? 'a month' : 'once'}</small>`; $('.count', a).innerHTML = `Up to ${s.c.toLocaleString('en-US')} ads<small>About ${s.e}¢ each</small>`; $('.perk', a).textContent = s.k || d.k || 'Credits don’t expire'; };
     fill(d.sizes?.[0] || d); $$('input', a).forEach(r => r.addEventListener('change', () => fill(d.sizes[r.value])));
     return a;
@@ -265,7 +246,7 @@ let motion = !calm.matches;
   const many = (n, u = 'sale') => `${n.toLocaleString('en-US')} ${u}${n === 1 ? '' : 's'}`;
   const pace = n => n < 4 ? 'Less than one a week' : n <= 26 ? `About ${Math.round(n * 7 / 30)} a week` : `About ${Math.round(n / 30)} a day`;
   DIAL.forEach(([k, name, max, step]) => {
-    const d = el(`<div class="dial"><label for="d-${k}">${name}</label><input id="d-${k}" type="text" inputmode="decimal" autocomplete="off"><input type="range" min="0" max="${max}" step="${step}" aria-label="${name}, slider"></div>`), [t, r] = $$('input', d);
+    const d = el(`<div class="dial"><label for="d-${k}">${name}</label><input class="input" id="d-${k}" type="text" inputmode="decimal" autocomplete="off"><input type="range" min="0" max="${max}" step="${step}" aria-label="${name}, slider"></div>`), [t, r] = $$('input', d);
     const read = () => { const v = parseFloat(t.value.replace(/[^\d.]/g, '')); return isNaN(v) ? null : Math.min(99999, cents(v)); };
     const set = v => { if (v == null) return; shop[k] = v; idea = null; draw(); };
     r.addEventListener('input', () => set(r.valueAsNumber)); t.addEventListener('focus', () => t.select()); t.addEventListener('input', () => set(read())); t.addEventListener('blur', () => t.value = money(shop[k])); t.addEventListener('keydown', e => e.key === 'Enter' && t.blur());
@@ -301,17 +282,6 @@ let motion = !calm.matches;
   show(0); new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); show($$('input', seg).findIndex(x => x.checked), true); } }, { threshold: .5 }).observe($('.ring'));
 }
 
-/* ---- 7. Questions ---- */
-$$('.topics button').forEach((b, _, all) => b.addEventListener('click', () => { press(all, b); const t = b.dataset.topic; $$('.fig').forEach(f => f.hidden = f.dataset.fig !== t); $$('.faq-list > [data-topic]').forEach(d => d.hidden = d.dataset.topic !== t); }));
-
-/* ---- Light or dark. The choice is remembered on this device ---- */
-{
-  const root = document.documentElement, all = $$('.theme');
-  const label = () => { const next = root.dataset.theme === 'light' ? 'Dark' : 'Light'; all.forEach(b => { $('span', b).textContent = b.title = `${next} mode`; }); $('meta[name=theme-color]').content = root.dataset.theme === 'light' ? '#72a1ff' : '#05070c'; };
-  all.forEach(b => b.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme); } catch {} label(); document.dispatchEvent(new CustomEvent('theme')); }));
-  label();
-}
-
 /* ---- Closing: a wall of finished ads, the same idea as the sign-in page ---- */
 {
   const wall = $('.wall'), rows = $('div', wall), ADS = ['curls', '28-sneaker-drop-cover', 'tea', '30-coffee-beans', 'treat', 'chain', 'city', '27-candle-cover', 'podcast', '16-burger-cover', 'sea', 'story-night', 'heels', '19-string-lights-cover', 'roller', 'poster.jpg', 'story-marble'];
@@ -321,12 +291,4 @@ $$('.topics button').forEach((b, _, all) => b.addEventListener('click', () => { 
   // nothing loads until the section is near, nothing moves until it is on screen
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); fit(); addEventListener('resize', fit); } }, { rootMargin: '1200px' }).observe(wall);
   new IntersectionObserver(([e]) => wall.classList.toggle('on', e.isIntersecting)).observe(wall);
-}
-
-/* ---- Footer: open lists on a wide screen, tap to open on a phone ---- */
-{
-  const small = matchMedia('(max-width: 539px)'), heads = $$('.cols h2 button');
-  const set = () => heads.forEach(b => { b.disabled = !small.matches; b.setAttribute('aria-expanded', !small.matches); });
-  heads.forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
-  small.addEventListener('change', set); set();
 }

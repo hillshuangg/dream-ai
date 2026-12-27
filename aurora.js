@@ -32,8 +32,9 @@
   const u = Object.fromEntries(['R', 'T', 'Y', 'P', 'D'].map(k => [k, gl.getUniformLocation(prog, k)]));
 
   let clock = 20, last = 0, raf = 0, held = false, dark = true;
-  // nothing while the hero is on screen, full by the first section, then half strength at the end, where the ads take over
-  const power = () => { const y = scrollY / innerHeight, end = (document.documentElement.scrollHeight - innerHeight - scrollY) / innerHeight; return Math.max(0, Math.min(1, (y - .15) / .5)) * (1 - .5 * Math.max(0, 1 - end)); };
+  const hero = document.querySelector('.hero'), ads = document.querySelector('.close');
+  // homepage: nothing while the hero is on screen, full by the first section, half strength at the end, where the ads take over. Other pages: full all the way
+  const power = () => { const y = scrollY / innerHeight, end = (document.documentElement.scrollHeight - innerHeight - scrollY) / innerHeight; return (hero ? Math.max(0, Math.min(1, (y - .15) / .5)) : 1) * (ads ? 1 - .5 * Math.max(0, 1 - end) : 1); };
   const draw = () => {
     const P = power(); canvas.style.visibility = P ? '' : 'hidden'; if (!P) return;
     gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u.R, canvas.width, canvas.height); gl.uniform1f(u.T, clock * 2.6); gl.uniform1f(u.Y, scrollY / innerHeight * .3); gl.uniform1f(u.P, P); gl.uniform1f(u.D, dark ? 1 : 0);
