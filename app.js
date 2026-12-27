@@ -11,17 +11,17 @@ const top_ = $('.top'), bar = () => top_.classList.toggle('solid', scrollY > 12)
 /* the menu shows where you are */
 { const links = $$('.top nav a'); const io = new IntersectionObserver(es => es.forEach(e => { const a = links.find(a => a.hash === '#' + e.target.id); e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54%' }); links.forEach(a => io.observe($(a.hash))); }
 $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover()));
-$('.aura-pause').addEventListener('click', e => {
-  const b = e.currentTarget, held = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', held);
-  $$('.aura, .aurora').forEach(c => c.aura?.hold(held)); motion = !held; document.dispatchEvent(new Event('motion'));
-  b.setAttribute('aria-label', held ? 'Play the motion' : 'Pause the motion');
-});
+$$('.aura-pause').forEach((b, _, all) => b.addEventListener('click', () => {   // one switch for all motion, within reach wherever something moves
+  const held = b.getAttribute('aria-pressed') !== 'true';
+  $$('.aura, .aurora').forEach(c => c.aura?.hold(held)); motion = !held; document.documentElement.classList.toggle('held', held); document.dispatchEvent(new Event('motion'));
+  all.forEach(x => { x.setAttribute('aria-pressed', held); x.setAttribute('aria-label', held ? 'Play the motion' : 'Pause the motion'); });
+}));
 
 /* ---- 1. Hero: the prompt box ---- */
 let motion = !calm.matches;
 {
   // ---- What the box can do. Launch is photos only. ----
-  // The Preview switch at the bottom of the page shows the same box after launch. Add ?present to the address to hide it.
+  // The Preview switch at the bottom of the page shows the same box after launch. Add ?preview to the address to see it.
   const KIND = { // what you can make
     picture: { live: true, name: 'Picture ad', hint: '30¢ or less' },
     video: { live: false, name: 'Video ad', hint: 'From a photo or a clip' },
@@ -44,6 +44,7 @@ let motion = !calm.matches;
     night: { in: DESK, words: 'Show my perfume at midnight, deep blue', out: 'img/story-night.webp' },
     marble: { in: DESK, words: 'Put my perfume on white marble', out: 'img/story-marble-wide.webp' },
     loft: { in: 'img/loft-before.jpg', words: 'Furnish this loft with a leather sofa and two plants', out: 'img/loft-after.jpg' },
+    room: { in: 'img/room-before.jpg', words: 'Furnish this living room, keep the walls and window', out: 'img/room-after.jpg' },
     poster: { words: 'An event poster in huge silver letters on deep purple', out: 'img/poster.jpg' },
     fox: { words: 'A friendly little fox sticker for my shop, thick clean lines', out: 'img/sticker.jpg' },
     burger: { video: true, words: 'Our cheeseburger on a steel tray, cheese melting', out: 'img/16-burger-cover.webp' },
@@ -55,7 +56,7 @@ let motion = !calm.matches;
   const ideas = $$('[data-idea]'), SAYS = ideas.map(b => b.dataset.idea);
   const f = $('#make'), ta = $('#words'), ghost = $('.ghost', f), line = $('span', ghost), slot = $('[data-slot]', f), file = $('input[type=file]', f), note = $('#make-note'), cost = () => kind === 'video' ? '' : `${$('[data-price][aria-checked=true]', f).dataset.price} or less`, label = $('[data-make]', f), go = $('.go', f);
   const from = $('[data-from]', f), clip = $('[data-clip]', f), result = $('[data-result]', f), tag = $('[data-tag]', f);
-  let grown = false, kit = [], all = false, kind = 'picture', idea = null, url = null, mine = null, run = 0, at = 2, timer, auto;
+  let grown = false, kit = [], all = false, kind = 'picture', idea = null, url = null, mine = null, run = 0, at = 1, timer, auto;
   const tell = (t, bad) => { note.textContent = t; note.toggleAttribute('data-error', !!bad); };
 
   // the example words type themselves, and the matching ad below lifts
@@ -132,7 +133,7 @@ let motion = !calm.matches;
     photo(url, !!url && !sample && !clip.hidden);
     $$('.preview button').forEach(b => b.setAttribute('aria-pressed', b.dataset.later === m));
   };
-  const query = new URLSearchParams(location.search); $('.preview').hidden = query.has('present');
+  const query = new URLSearchParams(location.search); $('.preview').hidden = !query.has('preview');
   $$('.preview button').forEach(b => b.addEventListener('click', () => { mode(b.dataset.later); if (f.getBoundingClientRect().top < 80 || f.getBoundingClientRect().bottom > innerHeight) scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }));
   mode(query.has('later') ? '1' : '0');
   new IntersectionObserver(([e]) => $('.top').classList.toggle('past', !e.isIntersecting)).observe(f);
@@ -221,7 +222,7 @@ let motion = !calm.matches;
     'Beauty': [['curls.webp', 'Curl cream', 'A woman with big healthy curls holding my curl cream in a bright bathroom', '50% 40%'], ['story-marble.webp', 'Perfume on marble', 'Put my perfume on white marble in soft window light', '50% 60%'], ['roller.webp', 'Ice roller', 'A woman in a white robe using my ice roller in a calm bathroom', '50% 40%']],
     'Food': [['tea.webp', 'Green tea', 'A man in a dark, cozy kitchen holding a mug and my green tea tin', '50% 45%'], ['30-coffee-beans.webp', 'Coffee beans', 'Coffee beans falling past my black coffee bag, warm light from behind', '50% 55%'], ['16-burger-cover.webp', 'Cheeseburger', 'Our cheeseburger on a steel tray, cheese melting, the kitchen soft behind it', '50% 52%']],
     'Home': [['19-string-lights-cover.webp', 'String lights', 'A man hanging my warm string lights on a balcony at dusk', '50% 50%'], ['room-after.jpg', 'Living room', 'Furnish this empty living room, keep the walls and the window as they are', '50% 66%'], ['27-candle-cover.webp', 'Candle', 'A match lighting my candle on a dark wooden stool, warm light all around', '50% 50%']],
-    'Fashion': [['city.webp', 'Street style', 'A woman on a city street showing my white sneakers, soft daylight', '50% 40%'], ['heels.webp', 'New heels', 'A smiling woman holding my pale blue heels over an open shoe box', '50% 30%'], ['28-sneaker-drop-cover.webp', 'Sneaker', 'My white sneaker landing on cracked asphalt with a puff of dust', '50% 50%']],
+    'Fashion': [['city.webp', 'Street style', 'A woman on a city street showing my white sneakers, soft daylight', '50% 24%'], ['heels.webp', 'New heels', 'A smiling woman holding my pale blue heels over an open shoe box', '50% 30%'], ['28-sneaker-drop-cover.webp', 'Sneaker', 'My white sneaker landing on cracked asphalt with a puff of dust', '50% 50%']],
     'Real estate': [['room-after.jpg', 'Living room', 'Furnish this empty living room, keep the walls and the window as they are', '50% 66%'], ['loft-after.jpg', 'Loft', 'Furnish this empty loft with a leather sofa, a wool rug and two plants', '50% 70%']],
     'Pets': [['treat.webp', 'Dog treats', 'A woman giving her golden retriever one of my dog treats at home', '50% 48%'], ['sticker.jpg', 'Fox sticker', 'A friendly little fox sticker for my shop, thick clean lines', '50% 50%']],
     'Jewelry': [['chain.webp', 'Gold chain', 'My thin gold necklace up close on a woman in an open white shirt, bright sun', '50% 70%'], ['sea.webp', 'By the sea', 'My thin gold necklace on a woman by the sea, bright natural light', '50% 40%']],
@@ -246,37 +247,27 @@ let motion = !calm.matches;
     { n: 'Dream Max', h: '/account?plan=plan_dream_max#plans', k: 'Your ads start first when it’s busy', sizes: [{ p: 99, c: 550, e: 18 }, { p: 199, c: 1100, e: 18 }, { p: 299, c: 1500, e: 20, k: 'Start first, up to 50 ads a day' }] },
   ], PACKS = [{ p: 10, c: 33, e: 30, h: '/account?pack=starter#credits', n: 'Small pack' }, { p: 25, c: 91, e: 27, h: '/account?pack=creator#credits', n: 'Medium pack' }, { p: 50, c: 200, e: 25, h: '/account?pack=pro#credits', n: 'Large pack' }];
   const box = $('.plans'), note = $('[data-paynote]');
-  // one dot per ad, 75 to a row, the same scale on every card
-  const dots = (cv, count) => {
-    const w = cv.clientWidth, r = Math.min(3, devicePixelRatio), s = w / 75; cv.style.height = innerWidth <= 1020 ? `${Math.ceil(count / 75) * s}px` : ''; // stacked cards need no shared height
-    cv.width = w * r; cv.height = cv.clientHeight * r; const x = cv.getContext('2d'); x.scale(r, r); x.fillStyle = getComputedStyle(cv).getPropertyValue('--dot-now') || '#2b61d1'; const rows = Math.ceil(count / 75), top = cv.clientHeight - rows * s; // stand them on the price
-    for (let i = 0; i < count; i++) x.fillRect(i % 75 * s, top + Math.floor(i / 75) * s, s * .66, s * .66);
-  };
   const card = (d, mode, i) => {
-    const month = mode === 'month', a = el(`<article class="plan${month && i === 1 ? ' mid' : ''}"><div class="plan-top"><h3>${d.n}</h3>${d.sizes ? `<div class="seg" role="radiogroup" aria-label="Dream Max size">${d.sizes.map((s, k) => `<label><input type="radio" name="max" value="${k}"${k ? '' : ' checked'}>$${s.p}</label>`).join('')}</div>` : ''}</div><canvas aria-hidden="true"></canvas><p class="cost"></p><p class="count"></p><p class="perk"></p><a class="btn${month && i === 1 ? '' : ' light'}" href="${d.h}">${month ? `Start with ${d.n}` : `Buy for $${d.p}`}</a></article>`);
-    const fill = s => { $('.cost', a).innerHTML = `$${s.p} <small>${month ? 'a month' : 'once'}</small>`; $('.count', a).textContent = `Up to ${s.c.toLocaleString('en-US')} ads, about ${s.e}¢ each`; $('.perk', a).textContent = s.k || d.k || 'Credits don’t expire'; a.count = s.c; if (a.isConnected) dots($('canvas', a), s.c); };
+    const month = mode === 'month', a = el(`<article class="plan${month && i === 1 ? ' mid' : ''}"><div class="plan-top"><h3>${d.n}</h3>${d.sizes ? `<div class="seg" role="radiogroup" aria-label="Dream Max size">${d.sizes.map((s, k) => `<label><input type="radio" name="max" value="${k}"${k ? '' : ' checked'}>$${s.p}</label>`).join('')}</div>` : ''}</div><p class="cost"></p><p class="count"></p><p class="perk"></p><a class="btn${month && i === 1 ? '' : ' light'}" href="${d.h}">${month ? `Start with ${d.n}` : `Buy for $${d.p}`}</a></article>`);
+    const fill = s => { $('.cost', a).innerHTML = `$${s.p} <small>${month ? 'a month' : 'once'}</small>`; $('.count', a).innerHTML = `Up to ${s.c.toLocaleString('en-US')} ads<small>About ${s.e}¢ each</small>`; $('.perk', a).textContent = s.k || d.k || 'Credits don’t expire'; };
     fill(d.sizes?.[0] || d); $$('input', a).forEach(r => r.addEventListener('change', () => fill(d.sizes[r.value])));
     return a;
   };
-  const paint = () => $$('.plan', box).forEach(a => dots($('canvas', a), a.count));
-  document.addEventListener('theme', paint);
-  const draw = mode => { box.replaceChildren(...(mode === 'month' ? PLANS : PACKS).map((d, i) => card(d, mode, i))); paint(); note.textContent = `${mode === 'month' ? 'Cancel any time. ' : 'Nothing renews. '}Counted in standard quality. For now, only for buyers in Canada and the US, with a Google account.`; };
+  const draw = mode => { box.replaceChildren(...(mode === 'month' ? PLANS : PACKS).map((d, i) => card(d, mode, i))); note.textContent = `${mode === 'month' ? 'Cancel any time. ' : 'Nothing renews. '}Counted in standard quality. For now, only for buyers in Canada and the US, with a Google account.`; };
   $$('input[name=pay]').forEach(r => r.addEventListener('change', () => draw(r.value))); draw('month');
-  let w = box.clientWidth; new ResizeObserver(() => { if (box.clientWidth !== w) { w = box.clientWidth; paint(); } }).observe(box);
 }
 
 /* ---- 5. Payback ---- */
 {
-  const PLAN = 19, ROOM = 24, money = n => '$' + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 }), cents = n => Math.round(n * 100) / 100;
+  const PLAN = 19, money = n => '$' + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 }), cents = n => Math.round(n * 100) / 100;
   const DIAL = [['price', 'What you sell it for', 300, 1], ['cost', 'What it costs to make and send', 300, 1], ['ads', 'Ad money for the month', 2000, 10]];
-  const shop = { price: 49, cost: 24, ads: 280 }, ui = {}, boxes = $('.boxes'), rail = $('#sales'), tips = $('.tips'); let sales = 14, idea = null;
-  boxes.append(...Array.from({ length: ROOM }, () => document.createElement('i')));
+  const shop = { price: 49, cost: 24, ads: 280 }, ui = {}, rows = $('.sum-up'), tips = $('.tips'); let idea = null;
   const many = (n, u = 'sale') => `${n.toLocaleString('en-US')} ${u}${n === 1 ? '' : 's'}`;
   const pace = n => n < 4 ? 'Less than one a week' : n <= 26 ? `About ${Math.round(n * 7 / 30)} a week` : `About ${Math.round(n / 30)} a day`;
   DIAL.forEach(([k, name, max, step]) => {
     const d = el(`<div class="dial"><label for="d-${k}">${name}</label><input id="d-${k}" type="text" inputmode="decimal" autocomplete="off"><input type="range" min="0" max="${max}" step="${step}" aria-label="${name}, slider"></div>`), [t, r] = $$('input', d);
     const read = () => { const v = parseFloat(t.value.replace(/[^\d.]/g, '')); return isNaN(v) ? null : Math.min(99999, cents(v)); };
-    const set = v => { if (v == null) return; shop[k] = v; idea = null; sales = null; draw(); };
+    const set = v => { if (v == null) return; shop[k] = v; idea = null; draw(); };
     r.addEventListener('input', () => set(r.valueAsNumber)); t.addEventListener('focus', () => t.select()); t.addEventListener('input', () => set(read())); t.addEventListener('blur', () => t.value = money(shop[k])); t.addEventListener('keydown', e => e.key === 'Enter' && t.blur());
     ui[k] = { t, r, max }; $('.dials').append(d);
   });
@@ -288,30 +279,24 @@ let motion = !calm.matches;
     const pick = list.find(x => x[0] === idea); let unit = 'sale';
     if (pick?.[0] === 'price') s.price = Math.ceil(s.cost + Math.max(10, bill / 30)); if (pick?.[0] === 'set') { s.price *= pick[2]; s.cost *= pick[2]; unit = 'set'; } if (pick?.[0] === 'posts') s.ads = 0;
     const keep = cents(s.price - s.cost), owe = s.ads + PLAN, need = keep > 0 ? Math.ceil(cents(owe) / keep) : null;
-    const each = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000, 10000, 100000].find(e => Math.ceil((need || 0) / e) <= 18) || 1e6, n = Math.min(sales ?? need ?? 0, ROOM * each);
     DIAL.forEach(([k]) => { const { t, r, max } = ui[k]; if (document.activeElement !== t) t.value = money(shop[k]); r.value = shop[k]; r.setAttribute('aria-valuetext', money(shop[k])); r.style.setProperty('--at', `${Math.min(100, shop[k] / max * 100)}%`); });
-    $('.need').innerHTML = need === null ? `<span>Nothing is left from a sale to pay for ads.<small>${keep < 0 ? `You lose ${money(keep)} on each one.` : 'It sells for just what it costs you.'}</small></span>`
-      : `<b>${need.toLocaleString('en-US')}</b><span>${need === 1 ? `${unit} a month covers` : `${unit}s a month cover`} ${s.ads ? 'your ads and your plan' : 'your plan'}<small>${pace(need)}. After that, you keep ${money(keep)} from every ${unit}.</small></span>`;
-    const owed = need === null ? 0 : Math.ceil(need / each), full = need !== null && n >= need ? Math.max(owed, Math.floor(n / each)) : Math.floor(n / each);
-    [...boxes.children].forEach((b, i) => b.className = i >= full || need === null ? '' : i < owed ? 'cost' : 'keep');
-    const over = cents(n * keep - owe); rail.max = ROOM * each; rail.step = each === 1 ? 1 : each; rail.value = n; rail.style.setProperty('--at', `${n / (ROOM * each) * 100}%`); rail.disabled = need === null;
-    $('[data-sales]').textContent = many(n, unit); const out = $('[data-left]'); out.textContent = `${money(over)} ${over < 0 ? 'short' : 'left over'}`; out.classList.toggle('short', over < 0); rail.setAttribute('aria-valuetext', `${many(n, unit)}, ${out.textContent}`);
-    tips.replaceChildren(...(list.length ? [el(`<span>${needBase === null ? 'A sale has to leave something first.' : `${many(needBase)} is a lot to ask of ads.`}</span>`), ...list.map(x => { const b = el(`<button type="button" aria-pressed="${idea === x[0]}">${x[1]}</button>`); b.addEventListener('click', () => { idea = idea === x[0] ? null : x[0]; sales = null; draw(); $$('button', tips)[list.indexOf(x)]?.focus({ preventScroll: true }); }); return b; })]
-      : [el(`<span>${need ? `${money(s.ads)} ads + ${money(PLAN)} plan = ${money(owe)} to cover${each > 1 ? `. Each box is ${each} ${unit}s` : ''}` : ''}</span>`)]));
+    $('.need').innerHTML = need === null ? `<strong>Nothing left over yet</strong><span>${keep < 0 ? `You lose ${money(keep)} on each one.` : 'It sells for just what it costs you.'}</span>`
+      : `<b>${need.toLocaleString('en-US')}</b><strong>${unit}${need === 1 ? '' : 's'} a month</strong><span>${pace(need)}. After that, you keep ${money(keep)} from every ${unit}.</span>`;
+    rows.replaceChildren(...[[s.ads ? 'Your ads and Starter plan' : 'Your Starter plan', money(owe)], [`Left from each ${unit}`, `${keep < 0 ? '-' : ''}${money(keep)}`]].map(([t, v]) => el(`<div><dt>${t}</dt><dd>${v}</dd></div>`)));
+    tips.replaceChildren(...(list.length ? [el(`<span>${needBase === null ? 'A sale has to leave something first.' : `${many(needBase)} is a lot to ask of ads.`}</span>`), ...list.map(x => { const b = el(`<button type="button" aria-pressed="${idea === x[0]}">${x[1]}</button>`); b.addEventListener('click', () => { idea = idea === x[0] ? null : x[0]; draw(); $$('button', tips)[list.indexOf(x)]?.focus({ preventScroll: true }); }); return b; })] : []));
   }
-  rail.addEventListener('input', () => { sales = rail.valueAsNumber; draw(); });
   draw();
 }
 
 /* ---- 4. Why Dream AI: one alternative at a time ---- */
 {
   const THEM = [
-    ['Hiring someone', 'M8 56H512', '150 14 0 14 0 14 0 14 0 14 90 14 0 14 0 14 0 14 400', ['A photographer or designer', 'When they can fit you in', 'Their fee', 'It’s one big launch']],
-    ['Doing it yourself', 'M8 56H90c40 0 40-44 16-44s-24 44 16 44h70c56 0 56-52 26-52s-30 52 26 52h60c36 0 36-38 14-38s-22 38 14 38h44c44 0 44-46 18-46s-18 46 18 46H512', '', ['A good photo and a design app', 'As fast as you can design', 'Your time, plus the app', 'You enjoy it and have the time']],
+    ['Hiring someone', 'M8 56H512', '150 14 0 14 0 14 0 14 0 14 90 14 0 14 0 14 0 14 400', ['A photographer or designer', 'When they can fit you in', 'A fee for each job', 'It’s one big launch']],
+    ['Doing it yourself', 'M8 56H90c40 0 40-44 16-44s-24 44 16 44h70c56 0 56-52 26-52s-30 52 26 52h60c36 0 36-38 14-38s-22 38 14 38h44c44 0 44-46 18-46s-18 46 18 46H512', '', ['A good photo and a design app', 'Once you’ve designed it', 'Your time, plus the app', 'You enjoy it and have the time']],
     ['AI video studios', 'M8 56H130M130 56c30 0 30-40 60-40h130M130 56h190M130 56c30 0 30 20 60 20h130M320 16c30 0 30 40 60 40h132M320 76c30 0 30-20 60-20', '', ['An AI model and the right settings', 'Quick, once you know the tool', 'Credits that change by model', 'You mostly make video']],
   ], ROW = ['You need', 'First ad', 'You pay', 'Best if'], seg = $('.versus .tabs'), them = $('.them'), motions = $$('.ring animateMotion');
   if (calm.matches) $$('.ring circle').forEach(c => { c.setAttribute('cx', 512); c.setAttribute('cy', 56); });
-  const show = (i, move) => { const [n, d, dash, a] = THEM[i], path = $('path', them); path.setAttribute('d', d); path.style.strokeDasharray = dash; motions[0].setAttribute('path', i === 2 ? 'M8 56H130c30 0 30-40 60-40h130c30 0 30 40 60 40h132' : d); $('dl', them).replaceChildren(...ROW.map((r, k) => el(`<div><dt>${r}</dt><dd>${a[k]}</dd></div>`))); if (calm.matches || move) $('.ring').classList.add('go'); if (move && !calm.matches) motions.forEach(m => m.beginElement()); const l = $$('label', seg)[i]; if (l) seg.scrollLeft = l.offsetLeft - 20; };
+  const show = (i, move) => { const [n, d, dash, a] = THEM[i], path = $('path', them); $('.picked', them).textContent = n; path.setAttribute('d', d); path.style.strokeDasharray = dash; motions[0].setAttribute('path', i === 2 ? 'M8 56H130c30 0 30-40 60-40h130c30 0 30 40 60 40h132' : d); $('dl', them).replaceChildren(...ROW.map((r, k) => el(`<div><dt>${r}</dt><dd>${a[k]}</dd></div>`))); if (calm.matches || move) $('.ring').classList.add('go'); if (move && !calm.matches) motions.forEach(m => m.beginElement()); const l = $$('label', seg)[i]; if (l) seg.scrollLeft = l.offsetLeft - 20; };
   THEM.forEach(([n], i) => { const l = el(`<label><input type="radio" name="versus"${i ? '' : ' checked'}>${n}</label>`); $('input', l).addEventListener('change', () => show(i, true)); seg.append(l); });
   show(0); new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); show($$('input', seg).findIndex(x => x.checked), true); } }, { threshold: .5 }).observe($('.ring'));
 }
@@ -322,7 +307,26 @@ $$('.topics button').forEach((b, _, all) => b.addEventListener('click', () => { 
 /* ---- Light or dark. The choice is remembered on this device ---- */
 {
   const root = document.documentElement, all = $$('.theme');
-  const label = () => { const next = root.dataset.theme === 'light' ? 'Dark' : 'Light'; all.forEach(b => { $('span', b).textContent = `${next} mode`; }); $('meta[name=theme-color]').content = root.dataset.theme === 'light' ? '#72a1ff' : '#05070c'; };
+  const label = () => { const next = root.dataset.theme === 'light' ? 'Dark' : 'Light'; all.forEach(b => { $('span', b).textContent = b.title = `${next} mode`; }); $('meta[name=theme-color]').content = root.dataset.theme === 'light' ? '#72a1ff' : '#05070c'; };
   all.forEach(b => b.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme); } catch {} label(); document.dispatchEvent(new CustomEvent('theme')); }));
   label();
+}
+
+/* ---- Closing: a wall of finished ads, the same idea as the sign-in page ---- */
+{
+  const wall = $('.wall'), rows = $('div', wall), ADS = ['curls', '28-sneaker-drop-cover', 'tea', '30-coffee-beans', 'treat', 'chain', 'city', '27-candle-cover', 'podcast', '16-burger-cover', 'sea', 'story-night', 'heels', '19-string-lights-cover', 'roller', 'poster.jpg', 'story-marble'];
+  // three ads to a column, shown three times so the loop has no seam; neighbours drift opposite ways, and an ad only comes back six columns later
+  const col = c => { const set = [0, 1, 2].map(r => ADS[(c * 3 + r) % ADS.length]).map(n => `<img src="img/${n.includes('.') ? n : n + '.webp'}" alt="" decoding="async">`).join(''); return el(`<div>${set.repeat(3)}</div>`); };
+  let n = 0; const fit = () => { const w = innerWidth <= 760 ? 152 : 216, need = Math.ceil(innerWidth / w) + 2; while (n < need) rows.append(col(n++)); };
+  // nothing loads until the section is near, nothing moves until it is on screen
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); fit(); addEventListener('resize', fit); } }, { rootMargin: '1200px' }).observe(wall);
+  new IntersectionObserver(([e]) => wall.classList.toggle('on', e.isIntersecting)).observe(wall);
+}
+
+/* ---- Footer: open lists on a wide screen, tap to open on a phone ---- */
+{
+  const small = matchMedia('(max-width: 539px)'), heads = $$('.cols h2 button');
+  const set = () => heads.forEach(b => { b.disabled = !small.matches; b.setAttribute('aria-expanded', !small.matches); });
+  heads.forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
+  small.addEventListener('change', set); set();
 }

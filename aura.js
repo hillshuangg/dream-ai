@@ -41,7 +41,7 @@
 
   const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FRAG = `precision highp float;
-    uniform vec2 R, C; uniform float T, G, K, P, B, D; uniform sampler2D S;
+    uniform vec2 R, C; uniform float T, G, K, P, B, D, E; uniform sampler2D S;
     float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.); return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + 1.), f.x), f.y); }
     float fbm(vec2 p){ return .55 * n(p) + .3 * n(p * 2.03 + 7.1) + .15 * n(p * 4.1 + 3.7); }
@@ -69,6 +69,9 @@
         col += vec3(.18, .34, .30) * rim; col += (h(gl_FragCoord.xy + fract(T)) - .5) * .045;
         a = clamp(body * (.52 + .55 * fold) + rim * .25 * body, 0., 1.) + halo * .26 * (1. - body);
       }
+      if (E > .5) {                                             // by day: the same blue, deeper and more solid, so it holds up on a bright page
+        col = mix(col, vec3(.02, .22, .98), .45); a = clamp(body * (.86 + .3 * a), 0., 1.) + halo * .16 * (1. - body);
+      }
       float edge = smoothstep(0., .16, gl_FragCoord.y / R.y);
       a = min(a, .92) * edge; gl_FragColor = vec4(col * a, a);
     }`;
@@ -88,13 +91,13 @@
     const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    const u = Object.fromEntries(['R', 'C', 'T', 'G', 'K', 'P', 'B', 'D'].map(k => [k, gl.getUniformLocation(prog, k)]));
+    const u = Object.fromEntries(['R', 'C', 'T', 'G', 'K', 'P', 'B', 'D', 'E'].map(k => [k, gl.getUniformLocation(prog, k)]));
 
     let want = 0, have = 0, clock = +(canvas.dataset.at || (close ? 6.5 : .3)), last = 0, raf = 0, seen = false, held = false;
     const draw = () => {
       const w = canvas.clientWidth, H = canvas.clientHeight, narrow = w < 760;
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(u.R, canvas.width, canvas.height); gl.uniform1f(u.T, clock * 1.7); gl.uniform1f(u.G, gathered(clock) * (close ? 1 : clock < CYCLE / 2 ? .84 : .95)); gl.uniform1f(u.B, close ? .022 : clock < CYCLE / 2 ? .07 : .045); gl.uniform1f(u.P, dark ? 1 : close ? .8 : 1); gl.uniform1f(u.D, dark ? 1 : 0); if (dark && !close) { gl.uniform1f(u.G, Math.max(gathered(clock) * (clock < CYCLE / 2 ? .9 : .96), have)); gl.uniform1f(u.B, (clock < CYCLE / 2 ? .06 : .045) - .022 * have); gl.uniform1f(u.P, 1 + .16 * have); }
+      gl.uniform2f(u.R, canvas.width, canvas.height); gl.uniform1f(u.T, clock * 1.7); gl.uniform1f(u.G, gathered(clock) * (close ? 1 : clock < CYCLE / 2 ? .84 : .95)); gl.uniform1f(u.B, close ? .022 : clock < CYCLE / 2 ? .07 : .045); gl.uniform1f(u.P, dark ? 1 : close ? .8 : 1); gl.uniform1f(u.D, dark ? 1 : 0); gl.uniform1f(u.E, document.documentElement.dataset.theme === 'light' ? 1 : 0); if (dark && !close) { gl.uniform1f(u.G, Math.max(gathered(clock) * (clock < CYCLE / 2 ? .9 : .96), have)); gl.uniform1f(u.B, (clock < CYCLE / 2 ? .06 : .045) - .022 * have); gl.uniform1f(u.P, 1 + .16 * have); }
       // K is the size of the field box as a share of the height; the logo fills 60% of it
       const size = (dark && !close ? (narrow ? Math.min(w * .74, H * .86) : Math.min(w * +(canvas.dataset.w || .95), H * +(canvas.dataset.h || 1.3))) : close ? Math.min(H * .92, w * .95) : narrow ? w * 1.25 : Math.min(w * .82, H * .92)) / .6;
       gl.uniform1f(u.K, size / H); gl.uniform2f(u.C, dark && !close ? (narrow ? .5 : +(canvas.dataset.x || .5)) : .5, dark && !close ? (narrow ? .55 : +(canvas.dataset.y || .6)) : close ? .5 : narrow ? .72 : .6);
@@ -106,6 +109,7 @@
     new ResizeObserver(() => { canvas.width = Math.max(1, canvas.clientWidth / 2 | 0); canvas.height = Math.max(1, canvas.clientHeight / 2 | 0); draw(); }).observe(canvas);
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = performance.now(); go(); }).observe(canvas);
     document.addEventListener('visibilitychange', () => { last = performance.now(); go(); });
+    document.addEventListener('theme', draw);
     calm.addEventListener('change', () => { last = performance.now(); go(); });
     canvas.aura = { gather: v => { want = v ? 1 : 0; if (calm.matches) { have = want; draw(); } }, hold: v => { held = v; last = performance.now(); go(); }, seek: s => { clock = s; draw(); } };
   }

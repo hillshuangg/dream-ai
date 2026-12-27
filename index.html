@@ -13,7 +13,7 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=12271416">
 </head>
 <body class="c" data-look="night">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
       <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a>
     </nav>
     <div class="top-end">
+      <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
       <a class="signin" href="/login">Sign in</a>
       <a class="btn small" href="#make">Make my ad</a>
       <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><i></i></button>
@@ -32,7 +33,7 @@
   </div>
 </header>
 <div id="menu" popover>
-  <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="/login">Sign in</a>
+  <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
 </div>
 
 <svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
@@ -82,10 +83,10 @@
       <input class="sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
     </form>
 
+    <div class="tries" role="group" aria-labelledby="try"><p id="try">No photo yet? Try one of ours</p><div><button type="button" data-idea="loft" aria-label="Try the furnished loft example"><img src="img/loft-before.jpg" alt="" style="object-position:50% 70%"><img src="img/loft-after.jpg" alt="" style="object-position:50% 74%"><i aria-hidden="true"></i></button><button type="button" data-idea="morning" aria-label="Try the perfume example"><img src="img/story-desk.webp" alt="" style="object-position:50% 50%"><img src="img/story-sky.webp" alt="" style="object-position:50% 62%"><i aria-hidden="true"></i></button><button type="button" data-idea="room" aria-label="Try the living room example"><img src="img/room-before.jpg" alt="" style="object-position:50% 62%"><img src="img/room-after.jpg" alt="" style="object-position:50% 62%"><i aria-hidden="true"></i></button></div></div>
     <ul class="facts">
-      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.200"/><path d="M10 5.800V10l2.800 1.800"/></svg>Ready in under a minute</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.500V3.500h6l8 8-5.800 5.800z"/><circle cx="6.500" cy="7" r="1"/></svg>30¢ or less per picture</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.800" y="3.500" width="14.400" height="13" rx="2.200"/><path d="m6.500 10.300 2.500 2.500 4.500-5"/></svg>No watermark</li>
+      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.200"/><path d="M10 5.800V10l2.800 1.800"/></svg>Usually under a minute</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.500V3.500h6l8 8-5.800 5.800z"/><circle cx="6.500" cy="7" r="1"/></svg>30¢ or less per picture</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.800" y="3.500" width="14.400" height="13" rx="2.200"/><path d="m6.500 10.300 2.500 2.500 4.500-5"/></svg>No watermark</li>
     </ul>
-    <div class="results" role="group" aria-labelledby="try"><p id="try">No photo yet? Try one of ours</p><div><button type="button" data-idea="loft" aria-label="Try the furnished loft example"><img src="img/loft-after.jpg" alt="" style="object-position:50% 70%"><i class="was"><img src="img/loft-before.jpg" alt=""></i><span>Try this</span></button><button type="button" data-idea="burger" aria-label="Try the burger example"><img src="img/16-burger-cover.webp" alt="" style="object-position:50% 52%"><span>Try this</span></button><button type="button" data-idea="morning" aria-label="Try the perfume example"><img src="img/story-sky.webp" alt="" style="object-position:50% 60%"><i class="was"><img src="img/story-desk.webp" alt=""></i><span>Try this</span></button><button type="button" data-idea="heels" aria-label="Try the heels example"><img src="img/heels.webp" alt="" style="object-position:50% 30%"><span>Try this</span></button><button type="button" data-idea="sneaker" aria-label="Try the sneaker example"><img src="img/28-sneaker-drop-cover.webp" alt="" style="object-position:50% 50%"><i class="was"><img src="img/samples-sneaker.jpg" alt=""></i><span>Try this</span></button></div></div>
   </div>
   <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
 </section>
@@ -131,10 +132,10 @@
   <div class="wrap">
     <header class="head"><h2><span class="dim">Why</span> Dream AI</h2><p>Made for shop owners, not film crews.</p></header>
     <div class="reasons"><article class="c1"><div class="shot" aria-hidden="true"><img src="img/28-sneaker-drop-cover.webp" alt=""><img src="img/28-sneaker-drop-cover.webp" alt=""></div><h3><span>No studio,</span> just a photo</h3><div class="ui find" aria-hidden="true"><i></i><em>Your sneaker</em><em>Any background</em></div><div class="cap"><b>Start with what you have</b><p>No blank page, no long prompt, no AI model to pick.</p></div></article><article class="c2"><div class="shot" aria-hidden="true"><img src="img/27-candle-cover.webp" alt=""><img src="img/27-candle-cover.webp" alt=""></div><h3><span>No surprises,</span> see the price</h3><div class="ui notes" aria-hidden="true"><p class="note"><b>This ad costs 30¢ or less</b><span>Before you press</span></p><p class="note"><b>That one didn’t work</b><span>Your credits are back</span></p></div><div class="cap"><b>Know the cost first</b><p>If a picture can’t be made, your credits come back.</p></div></article><article class="c3"><div class="shot" aria-hidden="true"><img src="img/city.webp" alt=""><img src="img/city.webp" alt=""></div><h3><span>No guessing,</span> learn what sells</h3><div class="ui bars" aria-hidden="true"><i style="--v:.96"></i><i style="--v:.5"></i><i style="--v:.27"></i><i style="--v:.1"></i><em>Best seller</em></div><div class="cap"><b>Do more of what works</b><p>See which ad brings in sales, then make more like it.</p></div></article></div>
-    <div class="versus">
+    <div class="versus" id="compare">
       <h3><span class="dim">Compared with</span> other ways to make ads</h3>
       <div class="ring glass">
-        <article class="them"><div class="tabs" role="radiogroup" aria-label="Compare Dream AI with"></div><div class="path" aria-hidden="true"><span>Your idea</span><svg viewBox="0 0 520 80"><path/><circle r="6"><animateMotion begin="indefinite" dur="3.200s" fill="freeze"/></circle></svg><span>Your ad</span></div><dl aria-live="polite"></dl></article>
+        <article class="them"><div class="tabs" role="radiogroup" aria-label="Compare Dream AI with"></div><h4 class="picked" aria-hidden="true"></h4><div class="path" aria-hidden="true"><span>Your idea</span><svg viewBox="0 0 520 80"><path/><circle r="6"><animateMotion begin="indefinite" dur="3.200s" fill="freeze"/></circle></svg><span>Your ad</span></div><dl aria-live="polite"></dl></article>
         <article class="us"><h4>Dream AI</h4><div class="path" aria-hidden="true"><span>Your idea</span><svg viewBox="0 0 520 80"><path d="M8 56H512"/><circle r="6"><animateMotion begin="indefinite" dur="0.900s" fill="freeze" path="M8 56H512"/></circle></svg><span>Your ad</span></div><dl><div><dt>You need</dt><dd>One photo, or just words</dd></div><div><dt>First ad</dt><dd>Usually under a minute</dd></div><div><dt>You pay</dt><dd>30¢ or less a picture</dd></div><div><dt>Best if</dt><dd>You need fresh ads every week</dd></div></dl></article>
       </div>
     </div>
@@ -149,9 +150,7 @@
       <div class="dials"></div>
       <div class="answer">
         <p class="need" aria-live="polite"></p>
-        <div class="boxes" aria-hidden="true"></div>
-        <p class="key" aria-hidden="true"><span><i class="cost"></i>Covers your costs</span><span><i class="keep"></i>Money you keep</span></p>
-        <div class="whatif"><label for="sales" data-sales></label><input id="sales" type="range" min="0" max="24" value="14"><output for="sales" data-left></output></div>
+        <dl class="sum-up"></dl>
         <div class="tips"></div>
       </div>
     </div>
@@ -162,7 +161,7 @@
 <!-- 6. What does it cost? -->
 <section id="pricing">
   <div class="wrap">
-    <header class="head split"><div><h2><span class="dim">Pricing.</span> Pay for the ads you need</h2><p>Each dot is one picture ad.</p></div>
+    <header class="head split"><div><h2><span class="dim">Pricing.</span> Pay for the ads you need</h2><p>Pick by how many you want to make.</p></div>
       <div class="seg" role="radiogroup" aria-label="How to pay"><label><input type="radio" name="pay" value="month" checked>Monthly</label><label><input type="radio" name="pay" value="once">Pay once</label></div>
     </header>
     <div class="plans glass"></div>
@@ -207,8 +206,10 @@
   </div>
 </section>
 
-<section class="close">
+<section class="close" id="start">
+  <div class="wall" aria-hidden="true"><div></div></div>
   <div class="wrap"><h2><span class="dim">Dream up</span> your first ad</h2><a class="btn" href="#make">Make my ad</a></div>
+  <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
 </section>
 </main>
 
@@ -216,19 +217,19 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Dream AI home"><i class="mark"></i>Dream AI</a>
     <div class="cols">
-      <div><h2>Product</h2><a href="/features/create">Create</a><a href="/features/launch">Launch</a><a href="/features/track">Track</a><a href="/features/grow">Grow</a><a href="/templates">Templates</a><a href="/effects">Effects</a><a href="/tools">Free photo tools</a></div>
-      <div><h2>Who it’s for</h2><a href="/business/beauty">Beauty</a><a href="/business/fashion">Fashion</a><a href="/business/jewelry">Jewelry</a><a href="/business/food-and-drink">Food and drink</a><a href="/business/home-decor">Home and decor</a><a href="/business/pets">Pets</a><a href="/business/real-estate">Real estate</a><a href="/business/services">Services</a></div>
-      <div><h2>Where you sell</h2><a href="/sell-on/instagram">Instagram</a><a href="/sell-on/facebook">Facebook</a><a href="/sell-on/tiktok">TikTok</a><a href="/sell-on/etsy">Etsy</a><a href="/sell-on/shopify">Shopify</a><a href="/sell-on/amazon">Amazon</a></div>
-      <div><h2>Learn</h2><a href="/guides">Guides</a><a href="/help">Help center</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div>
-      <div><h2>Legal</h2><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a><a href="/models">AI models</a><a href="/connect">Use with AI</a></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Product</button></h2><div class="links"><a href="/features/create">Create</a><a href="/features/launch">Launch</a><a href="/features/track">Track</a><a href="/features/grow">Grow</a><a href="/templates">Templates</a><a href="/effects">Effects</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Who it’s for</button></h2><div class="links"><a href="/business/beauty">Beauty</a><a href="/business/fashion">Fashion</a><a href="/business/jewelry">Jewelry</a><a href="/business/food-and-drink">Food and drink</a><a href="/business/home-decor">Home and decor</a><a href="/business/pets">Pets</a><a href="/business/real-estate">Real estate</a><a href="/business/services">Services</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Where you sell</button></h2><div class="links"><a href="/sell-on/instagram">Instagram</a><a href="/sell-on/facebook">Facebook</a><a href="/sell-on/tiktok">TikTok</a><a href="/sell-on/etsy">Etsy</a><a href="/sell-on/shopify">Shopify</a><a href="/sell-on/amazon">Amazon</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="/guides">Guides</a><a href="/help">Help center</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a><a href="/models">AI models</a><a href="/connect">Use with AI</a></div></div>
     </div>
-    <div class="foot"><p class="fine">Dream AI. Adults 18+ only. Not affiliated with or endorsed by our AI providers or any model maker. Model names and logos are trademarks of their owners.</p><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button></div>
+    <div class="foot"><p class="fine">Dream AI. Adults 18+ only. Not affiliated with or endorsed by our AI providers or any model maker. Model names and logos are trademarks of their owners.</p></div>
   </div>
 </footer>
 <div class="preview" role="group" aria-label="Preview the prompt box"><span>Preview</span><button type="button" data-later="0" aria-pressed="true">At launch</button><button type="button" data-later="1" aria-pressed="false">After launch</button><button type="button" data-later="10" aria-pressed="false">With 10 files</button></div>
 <div class="toast" role="status"></div>
-<script src="aura.js"></script>
-<script src="aurora.js"></script>
-<script src="app.js"></script>
+<script src="aura.js?v=12271416"></script>
+<script src="aurora.js?v=12271416"></script>
+<script src="app.js?v=12271416"></script>
 </body>
 </html>

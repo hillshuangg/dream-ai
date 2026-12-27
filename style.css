@@ -423,7 +423,7 @@ summary { min-height: 64px; } .topics button { box-shadow: 0 0 0 1px var(--line)
 }
 .c { --page: #05070c; background: var(--page); color-scheme: dark; } html:has(.c) { background: #05070c; }
 [data-theme=light] .c {
-  --white: #0a1638; --soft: #283663; --dim: rgb(10 22 56 / .64); --accent: #1d4fe0; --night: #fff;
+  --white: #0a1638; --soft: #1e2a55; --dim: rgb(10 22 56 / .64); --accent: #1d4fe0; --night: #fff;
   --tint: 16 40 110; --rim: 29 79 224; --btn: #0a1638; --btn-over: #1d3a8f; --live: #2563ff; --cost: #a9c1ff; --rust: #b23a12;
   --page: #eef3ff; --sky-top: #72a1ff; --sky-low: #a9c6ff; --pop: #fff; --bar: rgb(238 243 255 / .82); --fall: rgb(22 50 130 / .22); --wash: transparent; --card: rgb(255 255 255 / .22);
   --panel: linear-gradient(135deg, rgb(255 255 255 / .8), rgb(255 255 255 / .55)); --box: linear-gradient(rgb(255 255 255 / .94), rgb(255 255 255 / .9)); --drop: 0 30px 80px -30px rgb(22 60 180 / .38), 0 2px 6px rgb(22 50 130 / .07);
@@ -737,7 +737,7 @@ html[data-theme=light]:has(.c) { background: #eef3ff; }
 .c #how, .c #payback, .c #pricing, .c #questions, .c #why { background: none; }
 /* the light runs strong behind the box, quiet only behind bare words */
 .c .hero { --top: clamp(150px, 21svh, 230px); } @media (min-width: 761px) and (max-height: 800px) { .c .hero { --top: 112px; } }
-@media (min-width: 761px) { .c .hero .aura { --m: radial-gradient(ellipse 600px 230px at 50% calc(var(--top) + 100px), rgb(0 0 0 / .3) 62%, #000), radial-gradient(ellipse 560px 150px at 50% calc(var(--top) + var(--low)), rgb(0 0 0 / .22) 60%, #000), linear-gradient(rgb(0 0 0 / .5), #000 170px, #000 84%, transparent); } }
+@media (min-width: 761px) { .c .hero .aura { --m: radial-gradient(ellipse 600px 230px at 50% calc(var(--top) + 100px), rgb(0 0 0 / .3) 62%, #000), radial-gradient(ellipse 560px 190px at 50% calc(var(--top) + var(--low)), rgb(0 0 0 / .22) 60%, #000), linear-gradient(rgb(0 0 0 / .36), #000 190px, #000 84%, transparent); } }
 html:not([data-theme=light]) .c :is(.glass, .box) { --soft: #dbe4f5; }
 .c .hero { --low: 490px; } @media (max-width: 1020px) { .c .hero { --low: 400px; } } @media (min-width: 761px) and (max-height: 800px) { .c .hero { --low: 420px; } }
 .c .box.grown .price { display: none; } .c .box.grown .bar .go { margin-left: auto; }
@@ -767,10 +767,108 @@ body.c { background: none; } .aurora { position: fixed; inset: 0; z-index: -1; w
 .c .versus > h3 { margin-bottom: 24px; font-size: var(--t4); letter-spacing: -.035em; } .c .ring { padding: 8px; } .c .ring article { padding: 16px 24px 8px; } .c .ring .tabs { margin: 0; } .c .ring h4 { display: flex; align-items: center; min-height: 44px; font-size: var(--t2); font-weight: 500; letter-spacing: 0; box-shadow: inset 0 -1px rgb(255 255 255 / .2); }
 .path { display: flex; align-items: flex-end; gap: 16px; margin: 8px 0; font-size: var(--t1); color: var(--soft); white-space: nowrap; } .c .ring .path svg { flex: 1; min-width: 0; height: 72px; margin: 0; } .path span { padding-bottom: 10px; }
 
-/* hero: the answer is on the first screen. Real results, some with the photo they came from */
-.c .results { width: 100%; margin-top: 40px; } .c .results > p { font-size: var(--t2); color: var(--soft); } .c .results > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
-.c .results button { position: relative; aspect-ratio: 4/5; border-radius: var(--r3); overflow: hidden; isolation: isolate; box-shadow: var(--glass-drop); transition: translate .6s var(--ease); } .c .results button > img { width: 100%; height: 100%; object-fit: cover; }
-.c .results :is(button:hover, .now) { translate: 0 -8px; } .c .results button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); transition: box-shadow .4s; } .c .results .now::after { box-shadow: inset 0 0 0 2px #fff; }
-.was { position: absolute; left: 8px; top: 8px; width: 56px; height: 56px; border-radius: var(--r1); overflow: hidden; box-shadow: 0 0 0 2px #fff, 0 8px 16px rgb(0 0 0 / .4); } .was img { width: 100%; height: 100%; object-fit: cover; }
-.c .results button span { position: absolute; left: 8px; bottom: 8px; padding: 8px 12px; border-radius: var(--r2); background: rgb(9 14 27 / .72); backdrop-filter: blur(12px); color: #fff; font-size: var(--t1); font-weight: 500; opacity: 0; translate: 0 4px; transition: opacity .25s, translate .25s; } .c .results button:is(:hover, :focus-visible) span { opacity: 1; translate: none; }
-@media (max-width: 760px) { .c .results > div { display: flex; gap: 8px; margin-inline: -20px; padding: 8px 20px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 20px; } .c .results button { flex: 0 0 42%; scroll-snap-align: start; } .c .ring article { padding-inline: 16px; } .foot { flex-direction: column; align-items: flex-start; gap: 8px; } .foot .theme { padding-inline: 0; } .c .aura-pause { top: 80px; bottom: auto; right: 12px; } }
+/* hero examples: same width as the box, because they belong to it. Your photo on the left, the ad on the right */
+.c .tries { width: min(var(--read), 100%); margin-top: 24px; } .c .tries > p { font-size: var(--t2); color: var(--soft); } .c .tries > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.c .tries button { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 112px; border-radius: var(--r2); overflow: hidden; background: #fff; transition: translate .4s var(--ease), box-shadow .3s; } .c .tries img { width: 100%; height: 112px; object-fit: cover; }
+.c .tries i { position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; border-radius: 50%; background: #fff; } .c .tries i::after { content: ""; position: absolute; inset: 0; margin: auto; width: 6px; height: 6px; translate: -1px 0; border: solid #0a1638; border-width: 2px 2px 0 0; rotate: 45deg; }
+.c .tries :is(button:hover, .now) { translate: 0 -4px; } .c .tries .now { box-shadow: 0 0 0 2px var(--white); } .c .tries button:hover { box-shadow: 0 0 0 2px var(--accent); }
+@media (max-width: 760px) { .c .tries > div { display: flex; gap: 8px; margin: 8px -20px 0; padding: 8px 20px; overflow-x: auto; scrollbar-width: none; } .c .tries button { flex: 0 0 208px; } }
+@media (max-width: 760px) { .c .ring article { padding-inline: 16px; } .foot { flex-direction: column; align-items: flex-start; gap: 8px; } .foot .theme { padding-inline: 0; } .c .aura-pause { top: 80px; bottom: auto; right: 12px; } }
+.c footer .foot { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.c .tabs :is(button, label) { min-width: 24px; justify-content: center; }
+.c .ring { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c .ring article { min-width: 0; }
+@media (max-width: 760px) { .c .ring { grid-template-columns: minmax(0, 1fr); } .c .ring .tabs { gap: 16px; } .c :is(.ring .tabs, .tags) { padding-right: 40px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); } }
+
+/* light or dark: one small icon up top, words in the phone menu */
+.top-end .theme { width: 44px; padding: 0; justify-content: center; } .top-end .theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 900px) { .top .theme { display: none; } }
+
+/* calculator: three numbers in, one number out */
+.c .calc { grid-template-columns: 1fr 1fr; } .c .dials { gap: 24px; } .c .answer { min-height: 0; justify-content: center; padding: 24px 40px; }
+.c .need { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; min-height: 0; } .c .need > b { font-size: var(--t6); } .c .need strong { font-size: var(--t4); font-weight: 400; letter-spacing: -.035em; } .c .need span { width: 100%; margin-top: 8px; font-size: var(--t2); font-weight: 400; color: var(--soft); }
+.sum-up { margin: 24px 0 0; } .sum-up div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); } .sum-up dt { color: var(--soft); } .sum-up dd { margin: 0; font-weight: 500; } .c .tips { min-height: 0; margin: 0; } .c .tips:not(:empty) { margin-top: 8px; } .tips span { width: 100%; color: var(--soft); }
+
+/* pricing: price, then how many ads that buys */
+.c .plan .cost { margin-top: 24px; } .c .plan .count { margin: 24px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--t4); font-weight: 400; letter-spacing: -.035em; line-height: 1.15; } .c .plan .count small { display: block; margin-top: 8px; font-size: var(--t2); font-weight: 500; letter-spacing: 0; } .c .plan .perk { margin: 4px 0 40px; }
+
+@media (max-width: 760px) { .c .calc { grid-template-columns: minmax(0, 1fr); } .c .answer { padding: 24px 16px; } }
+@media (min-width: 761px) and (max-width: 1020px) { .c .calc { grid-template-columns: 1fr 1fr; } .c .answer { padding: 24px; } }
+@media (max-width: 340px) { .top .brand { font-size: 0; gap: 0; } }
+
+/* light mode: the same blue light as at night, on a bright page */
+[data-theme=light] .c .aura { filter: none; } [data-theme=light] .c .hero::before { background: linear-gradient(#dbe7ff, #e8f0ff 60%, transparent); }
+.c .hero { --low: 560px; } @media (max-width: 1020px) { .c .hero { --low: 510px; } } @media (min-width: 761px) and (max-height: 800px) { .c .hero { --low: 490px; } }
+[data-theme=light] .c .top:not(.solid) :is(nav a, .signin, .theme) { color: var(--white); }
+
+/* closing: a slow wall of finished ads. The wall itself fades out, so the page light shows through: strong at the sides, nearly gone behind the words */
+.c .close { position: relative; display: grid; place-items: center; min-height: 680px; padding-block: 0; overflow: hidden; }
+.wall { position: absolute; z-index: -1; inset: 0; overflow: hidden; opacity: .8; --m: linear-gradient(transparent, #000 34%, #000 66%, transparent), radial-gradient(ellipse 780px 340px at 50% 50%, rgb(0 0 0 / .04) 44%, #000); -webkit-mask: var(--m); -webkit-mask-composite: source-in; mask: var(--m); mask-composite: intersect; }
+.wall > div { position: absolute; inset: -120px -80px; display: flex; justify-content: center; gap: 16px; rotate: -8deg; }
+.wall > div > div { flex: none; width: 200px; height: max-content; animation: drift 64s linear infinite paused; } .wall > div > :nth-child(even) { animation-direction: reverse; } .wall > div > :nth-child(3n) { animation-duration: 80s; }
+.wall.on > div > div { animation-play-state: running; } .held .wall > div > div { animation-play-state: paused; } @keyframes drift { to { transform: translateY(-33.3333%); } }
+.wall img { display: block; width: 100%; aspect-ratio: 4/5; margin-bottom: 16px; object-fit: cover; border-radius: var(--r3); }
+.c .close .wrap { min-height: 0; display: flex; flex-direction: column; align-items: center; } .c .close .aura-pause { top: auto; bottom: 16px; right: 16px; }
+@media (max-width: 760px) { .c .close { display: block; min-height: 0; padding: 408px 0 72px; } .wall { inset: 0 0 auto; height: 424px; --m: linear-gradient(transparent, #000 30%, #000 62%, transparent); } .wall > div { inset: -60px; gap: 12px; } .wall > div > div { width: 140px; } .wall img { margin-bottom: 12px; } .c .close .aura-pause { top: 344px; bottom: auto; right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .wall > div > div { animation: none !important; } }
+[data-theme=light] .wall { opacity: 1; }
+@media (min-width: 761px) and (max-width: 1020px) { .wall { --m: linear-gradient(transparent, #000 30%, #000 70%, transparent), radial-gradient(ellipse 520px 240px at 50% 50%, rgb(0 0 0 / .04) 48%, #000); } }
+.c .close .aura-pause, .c .close .aura-pause:hover { background: var(--bar); color: var(--white); }
+
+/* ================= Phones =================
+   comparison: the two sides stay side by side, so nobody has to remember one while scrolling to the other. Rows line up across both */
+.c .ring .picked { display: none; }
+@media (max-width: 1020px) {
+  .c .ring { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto repeat(4, auto); gap: 0; padding: 8px; }
+  .c .ring .them { display: contents; } .c .ring .path { display: none; }
+  .c .ring .tabs { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 8px; padding: 0; overflow: visible; -webkit-mask: none; mask: none; } .c .ring .tabs label { justify-content: center; min-height: 52px; padding: 4px; text-align: center; white-space: normal; font-size: var(--t1); line-height: 1.25; }
+  .c .ring .picked { display: flex; grid-column: 1; grid-row: 2; padding-inline: 12px; } .c .ring h4 { min-height: 48px; box-shadow: none; line-height: 1.25; }
+  .c .ring dl { display: grid; grid-row: 3 / span 4; grid-template-rows: subgrid; margin: 0; } .c .ring .them dl { grid-column: 1; padding-inline: 12px; }
+  .c .ring .us { grid-column: 2; grid-row: 2 / span 5; display: grid; grid-template-rows: subgrid; padding: 0 12px; } .c .ring .us dl { grid-row: 2 / span 4; }
+  .c .ring dl div { display: block; padding: 12px 0; } .c .ring dt { font-size: var(--t1); } .c .ring dd { margin: 4px 0 0; }
+}
+@media (max-width: 760px) {
+  /* hero examples: photo above, ad below, so all three fit without swiping */
+  .c .tries > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; padding: 0; overflow: visible; }
+  .c .tries button { flex: none; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: auto; } .c .tries img { height: auto; aspect-ratio: 4/3; } .c .tries i::after { translate: 0 -1px; rotate: 135deg; }
+}
+@media (max-width: 760px) {
+  /* the note sits beside the choices, never on the numbers */
+  .c .sample { top: 370px; right: 24px; padding: 0; background: none; backdrop-filter: none; color: var(--soft); }
+  [data-theme=light] .c .sample { --soft: #1e2a55; }
+  /* shorter, so the page is quicker to get through */
+  .c .hero { padding-top: 276px; } .c .hero .aura { height: 272px; }
+  .c .reasons article { height: 376px; } .c .reasons article > .notes { padding-top: 24px; } .c .reasons article > .ui.bars { height: 120px; }
+  .c .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 16px; } .c .plan > :is(.plan-top, .btn) { grid-column: 1/-1; } .c .plan .plan-top { min-height: 44px; }
+  .c .plan .cost { margin-top: 8px; font-size: var(--t4); } .c .plan .cost small { display: block; margin-top: 8px; font-size: var(--t2); letter-spacing: 0; line-height: 1.5; } .c .plan .count { margin: 8px 0 0; padding: 0; border: 0; line-height: 1; } .c .plan .count small { line-height: 1.5; } .c .plan .perk { grid-column: 1/-1; margin: 16px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+  .c .close { padding-bottom: 64px; }
+}
+/* very small phones: keep every word whole */
+@media (max-width: 359px) { .c .hero h1 { font-size: 40px; } .c .ring .them dl, .c .ring .picked, .c .ring .us { padding-inline: 8px; } .c .ring { padding: 4px; } }
+@media (max-width: 760px) {
+  .c .plan { grid-template-columns: 1fr auto; align-items: baseline; } .c .plan .count { font-size: var(--t3); letter-spacing: -.02em; } .c .plan .count small, .c .plan .cost small { margin-top: 4px; }
+  .c .find i { top: 30%; height: 24%; } .c .find em:nth-of-type(1) { top: calc(54% + 8px); } .c .find em:nth-of-type(2) { top: 23%; } .c .reasons article > .notes { padding-top: 0; }
+}
+@media (min-width: 540px) and (max-width: 760px) { .cols { grid-template-columns: repeat(3, 1fr); } .c .facts { flex-direction: row; justify-content: center; } }
+/* a phone on its side: the box first, the light behind it */
+@media (min-width: 761px) and (max-height: 480px) { .c .hero { --top: 96px; } }
+@media (max-width: 760px) { .c .plan .count { text-align: right; } }
+@media (min-width: 540px) and (max-width: 760px) {
+  .c .tries button { grid-template-columns: 1fr 1fr; grid-template-rows: none; height: 104px; } .c .tries img { height: 104px; aspect-ratio: auto; } .c .tries i::after { translate: -1px 0; rotate: 45deg; }
+}
+@media (min-width: 600px) and (max-width: 760px) { .c .bar .slot-add { width: auto; } .c .bar { flex-wrap: nowrap; } .c .bar .go { width: auto; margin-left: auto; } }
+/* phones: reach under the browser bar, so the light never ends in a line */
+@media (max-width: 1020px) { .aurora { inset: -80px 0 auto; height: calc(100vh + 200px); height: calc(100lvh + 200px); } }
+
+/* footer lists */
+.cols h2 button { width: 100%; padding: 0; text-align: left; font: inherit; letter-spacing: inherit; color: inherit; } .cols h2 button:disabled { cursor: default; opacity: 1; }
+@media (max-width: 539px) {
+  .cols { grid-template-columns: 1fr; gap: 0; } .cols > div { border-top: 1px solid var(--line); } .cols h2 { margin: 0; }
+  .cols h2 button { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: var(--t2); color: var(--white); } .cols h2 button::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .25s; } .cols h2 [aria-expanded=true]::after { rotate: 225deg; translate: 0 2px; }
+  .cols h2:has([aria-expanded=false]) + .links { display: none; } .links { padding-bottom: 16px; } .c footer .foot { margin-top: 0; }
+}
+/* phones: the box and its button fit the first screen, so the bar does not repeat the same button until you scroll past it */
+@media (max-width: 760px) {
+  .c { --section: 48px; } .c .hero { padding-top: 208px; } .c .hero .aura { height: 224px; } .c .hero .sub { margin-top: 16px; } .c .box, .c .box[data-state] { margin-top: 24px; } .c .hero .field { min-height: 60px; }
+  .top .btn { transition: opacity .25s, visibility .25s; } .c .top:not(.past) .btn { opacity: 0; visibility: hidden; }
+  .c .trades { grid-auto-rows: 144px; } .c .trades.few { grid-auto-rows: 300px; }
+}

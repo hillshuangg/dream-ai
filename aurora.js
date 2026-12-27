@@ -15,10 +15,13 @@
       vec2 w = vec2(fbm(p * .8 + vec2(T * .045, 2.)), fbm(p * .8 + vec2(8., -T * .035))) - .5;
       vec2 q = p + w * .9;
       float v = fbm(vec2(q.x * .8 + q.y * .55, q.y - q.x * .45) * 1.15 + T * .018);
-      float glow = smoothstep(.34, .84, v), silk = smoothstep(.35, .8, fbm(vec2(q.x * 2.2 - q.y * 1.4, q.y * .7 + q.x * .3) + vec2(T * .03, 5.)));   // a wide glow, with soft folds running through it
+      float glow = smoothstep(.27, .80, v), silk = smoothstep(.35, .8, fbm(vec2(q.x * 2.2 - q.y * 1.4, q.y * .7 + q.x * .3) + vec2(T * .03, 5.)));   // a wide glow, with soft folds running through it
+      vec2 o = vec2((gl_FragCoord.x / R.x - .5) * 1.4 - .5 * sin(T * .05), gl_FragCoord.y / R.y - .5 - .28 * cos(T * .037)) + w * .5;
+      glow = max(glow, .72 * exp(-2.6 * dot(o, o)));                                 // one wandering pool, so the page is never left dark
+      float gut = 560. / (R.x * 3.), side = (D > .5 ? .66 : .82) + .95 * smoothstep(gut - .05, gut + .15, abs(gl_FragCoord.x / R.x - .5));   // quiet behind the words, bright in the margins
       float a; vec3 col;
-      if (D > .5) { col = mix(vec3(.04, .13, .52), vec3(.10, .42, .92), glow * silk); a = glow * (.26 + .42 * silk); }
-      else { col = mix(vec3(.66, .79, 1.), vec3(.48, .67, 1.), glow * silk); a = glow * (.55 + .45 * silk); }
+      if (D > .5) { col = mix(vec3(.04, .13, .56), vec3(.07, .30, .84), glow * silk); a = glow * (.38 + .34 * silk) * side; }
+      else { col = mix(vec3(.66, .79, 1.), vec3(.40, .62, 1.), glow * silk); a = glow * (.74 + .36 * silk) * side; }
       col += (h(gl_FragCoord.xy + fract(T)) - .5) * .03;
       a = clamp(a * P, 0., 1.); gl_FragColor = vec4(col * a, a);
     }`;
@@ -29,11 +32,11 @@
   const u = Object.fromEntries(['R', 'T', 'Y', 'P', 'D'].map(k => [k, gl.getUniformLocation(prog, k)]));
 
   let clock = 20, last = 0, raf = 0, held = false, dark = true;
-  // nothing while the hero is on screen, full by the first section, a little brighter at the very end
-  const power = () => { const y = scrollY / innerHeight, end = (document.documentElement.scrollHeight - innerHeight - scrollY) / innerHeight; return Math.max(0, Math.min(1, (y - .35) / .55)) * (1 + .35 * Math.max(0, 1 - end)); };
+  // nothing while the hero is on screen, full by the first section, then half strength at the end, where the ads take over
+  const power = () => { const y = scrollY / innerHeight, end = (document.documentElement.scrollHeight - innerHeight - scrollY) / innerHeight; return Math.max(0, Math.min(1, (y - .15) / .5)) * (1 - .5 * Math.max(0, 1 - end)); };
   const draw = () => {
     const P = power(); canvas.style.visibility = P ? '' : 'hidden'; if (!P) return;
-    gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u.R, canvas.width, canvas.height); gl.uniform1f(u.T, clock * 1.6); gl.uniform1f(u.Y, scrollY / innerHeight * .3); gl.uniform1f(u.P, P); gl.uniform1f(u.D, dark ? 1 : 0);
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u.R, canvas.width, canvas.height); gl.uniform1f(u.T, clock * 2.6); gl.uniform1f(u.Y, scrollY / innerHeight * .3); gl.uniform1f(u.P, P); gl.uniform1f(u.D, dark ? 1 : 0);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const still = () => held || calm.matches;
