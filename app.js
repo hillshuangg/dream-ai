@@ -101,7 +101,7 @@ let motion = !calm.matches;
   };
   const drop = () => { if (url) { from.removeAttribute('src'); clip.removeAttribute('src'); clip.load(); URL.revokeObjectURL(url); } url = null; if (idea && ta.value === IDEA[idea].words) ta.value = ''; idea = null; file.value = ''; };
   const own = x => {
-    if (!x) return; if (mine?.url) URL.revokeObjectURL(mine.url); mine = null; const isClip = x.type.startsWith('video/'); if (isClip ? !KIND.video.live : !x.type.startsWith('image/')) return tell('That file isn’t a photo. Please choose a picture.', true);
+    if (!x) return; if (mine?.url) URL.revokeObjectURL(mine.url); mine = null; const isClip = x.type.startsWith('video/'); if (isClip ? !KIND.video.live : !x.type.startsWith('image/')) return tell('That file isn’t a photo. Please choose a photo.', true);
     drop(); if (isClip) pickKind('video'); url = URL.createObjectURL(x); photo(url, isClip); ta.focus({ preventScroll: true });
   };
   const pickKind = k => { kind = k; $('[data-quality]', f).hidden = k !== 'picture'; const c = $('[data-kinds]', f).previousElementSibling; $('[data-now]', c).textContent = KIND[k].name; c.setAttribute('aria-label', `Kind of ad: ${KIND[k].name}`); $$('[data-kind]', f).forEach(b => b.setAttribute('aria-checked', b.dataset.kind === k)); };
@@ -167,7 +167,7 @@ let motion = !calm.matches;
     await Promise.all([result.decode().catch(() => {}), new Promise(r => setTimeout(r, calm.matches ? 0 : 2300))]);
     if (me !== run) return;
     f.dataset.state = 'done'; result.alt = 'The finished example ad'; tag.textContent = x.video ? 'From our sample video' : 'Example ad'; setTimeout(() => light(false), 900); label.textContent = mine ? 'Back to mine' : 'Use my photo';
-    tell('Made earlier.'); note.append(' ', el('<a href="#how">See what happens next</a>'));
+    tell('We made this one earlier.'); note.append(' ', el('<a href="#how">See what happens next</a>'));
   });
   line.textContent = IDEA[SAYS[0]].words; type(line.textContent.length);
 }
@@ -243,8 +243,8 @@ let motion = !calm.matches;
 {
   const PLANS = [
     { n: 'Starter', p: 19, c: 100, e: 19, k: 'Enough for about three a day', h: '/account?plan=plan_starter#plans' },
-    { n: 'Creator', p: 49, c: 266, e: 18, k: 'Your ads skip ahead when it’s busy', h: '/account?plan=plan_creator#plans' },
-    { n: 'Dream Max', h: '/account?plan=plan_dream_max#plans', k: 'Your ads start first when it’s busy', sizes: [{ p: 99, c: 550, e: 18 }, { p: 199, c: 1100, e: 18 }, { p: 299, c: 1500, e: 20, k: 'Start first, up to 50 ads a day' }] },
+    { n: 'Creator', p: 49, c: 266, e: 18, k: 'Shorter wait when it’s busy', h: '/account?plan=plan_creator#plans' },
+    { n: 'Dream Max', h: '/account?plan=plan_dream_max#plans', k: 'Shortest wait when it’s busy', sizes: [{ p: 99, c: 550, e: 18 }, { p: 199, c: 1100, e: 18 }, { p: 299, c: 1500, e: 20, k: 'Shortest wait, and up to 50 ads a day' }] },
   ], PACKS = [{ p: 10, c: 33, e: 30, h: '/account?pack=starter#credits', n: 'Small pack' }, { p: 25, c: 91, e: 27, h: '/account?pack=creator#credits', n: 'Medium pack' }, { p: 50, c: 200, e: 25, h: '/account?pack=pro#credits', n: 'Large pack' }];
   const box = $('.plans'), note = $('[data-paynote]');
   const card = (d, mode, i) => {
@@ -253,7 +253,7 @@ let motion = !calm.matches;
     fill(d.sizes?.[0] || d); $$('input', a).forEach(r => r.addEventListener('change', () => fill(d.sizes[r.value])));
     return a;
   };
-  const draw = mode => { box.replaceChildren(...(mode === 'month' ? PLANS : PACKS).map((d, i) => card(d, mode, i))); note.textContent = `${mode === 'month' ? 'Cancel any time. ' : 'Nothing renews. '}Counted in standard quality. For now, only for buyers in Canada and the US, with a Google account.`; };
+  const draw = mode => { box.replaceChildren(...(mode === 'month' ? PLANS : PACKS).map((d, i) => card(d, mode, i))); note.textContent = `${mode === 'month' ? 'Cancel any time. ' : 'Nothing renews. '}Ad counts are for standard quality. For now, you need a Google account and must be in Canada or the US.`; };
   $$('input[name=pay]').forEach(r => r.addEventListener('change', () => draw(r.value))); draw('month');
 }
 
@@ -275,7 +275,7 @@ let motion = !calm.matches;
     const s = { ...shop }, base = cents(shop.price - shop.cost), bill = s.ads + PLAN, needBase = base > 0 ? Math.ceil(cents(bill) / base) : null;
     const list = []; // only when the numbers are hard on the seller
     if (needBase === null) list.push(['price', `Try a price of ${money(Math.ceil(s.cost + Math.max(10, bill / 30)))}`]);
-    else if (needBase > 30) { const n = Math.max(2, Math.ceil(10 / base)); if (n <= 6) list.push(['set', `Sell ${n} as a set`, n]); if (s.ads) list.push(['posts', 'Post first, no ads']); }
+    else if (needBase > 30) { const n = Math.max(2, Math.ceil(10 / base)); if (n <= 6) list.push(['set', `Sell ${n} as a set`, n]); if (s.ads) list.push(['posts', 'Post for free, no ads']); }
     const pick = list.find(x => x[0] === idea); let unit = 'sale';
     if (pick?.[0] === 'price') s.price = Math.ceil(s.cost + Math.max(10, bill / 30)); if (pick?.[0] === 'set') { s.price *= pick[2]; s.cost *= pick[2]; unit = 'set'; } if (pick?.[0] === 'posts') s.ads = 0;
     const keep = cents(s.price - s.cost), owe = s.ads + PLAN, need = keep > 0 ? Math.ceil(cents(owe) / keep) : null;
@@ -283,7 +283,7 @@ let motion = !calm.matches;
     $('.need').innerHTML = need === null ? `<strong>Nothing left over yet</strong><span>${keep < 0 ? `You lose ${money(keep)} on each one.` : 'It sells for just what it costs you.'}</span>`
       : `<b>${need.toLocaleString('en-US')}</b><strong>${unit}${need === 1 ? '' : 's'} a month</strong><span>${pace(need)}. After that, you keep ${money(keep)} from every ${unit}.</span>`;
     rows.replaceChildren(...[[s.ads ? 'Your ads and Starter plan' : 'Your Starter plan', money(owe)], [`Left from each ${unit}`, `${keep < 0 ? '-' : ''}${money(keep)}`]].map(([t, v]) => el(`<div><dt>${t}</dt><dd>${v}</dd></div>`)));
-    tips.replaceChildren(...(list.length ? [el(`<span>${needBase === null ? 'A sale has to leave something first.' : `${many(needBase)} is a lot to ask of ads.`}</span>`), ...list.map(x => { const b = el(`<button type="button" aria-pressed="${idea === x[0]}">${x[1]}</button>`); b.addEventListener('click', () => { idea = idea === x[0] ? null : x[0]; draw(); $$('button', tips)[list.indexOf(x)]?.focus({ preventScroll: true }); }); return b; })] : []));
+    tips.replaceChildren(...(list.length ? [el(`<span>${needBase === null ? 'Your price needs to be higher than your costs.' : `${many(needBase)} is a lot to ask of ads.`}</span>`), ...list.map(x => { const b = el(`<button type="button" aria-pressed="${idea === x[0]}">${x[1]}</button>`); b.addEventListener('click', () => { idea = idea === x[0] ? null : x[0]; draw(); $$('button', tips)[list.indexOf(x)]?.focus({ preventScroll: true }); }); return b; })] : []));
   }
   draw();
 }
@@ -293,7 +293,7 @@ let motion = !calm.matches;
   const THEM = [
     ['Hiring someone', 'M8 56H512', '150 14 0 14 0 14 0 14 0 14 90 14 0 14 0 14 0 14 400', ['A photographer or designer', 'When they can fit you in', 'A fee for each job', 'It’s one big launch']],
     ['Doing it yourself', 'M8 56H90c40 0 40-44 16-44s-24 44 16 44h70c56 0 56-52 26-52s-30 52 26 52h60c36 0 36-38 14-38s-22 38 14 38h44c44 0 44-46 18-46s-18 46 18 46H512', '', ['A good photo and a design app', 'Once you’ve designed it', 'Your time, plus the app', 'You enjoy it and have the time']],
-    ['AI video studios', 'M8 56H130M130 56c30 0 30-40 60-40h130M130 56h190M130 56c30 0 30 20 60 20h130M320 16c30 0 30 40 60 40h132M320 76c30 0 30-20 60-20', '', ['An AI model and the right settings', 'Quick, once you know the tool', 'Credits that change by model', 'You mostly make video']],
+    ['AI video studios', 'M8 56H130M130 56c30 0 30-40 60-40h130M130 56h190M130 56c30 0 30 20 60 20h130M320 16c30 0 30 40 60 40h132M320 76c30 0 30-20 60-20', '', ['An AI model and the right settings', 'Quick, once you know the tool', 'Credits, more for some AI models', 'You mostly make video']],
   ], ROW = ['You need', 'First ad', 'You pay', 'Best if'], seg = $('.versus .tabs'), them = $('.them'), motions = $$('.ring animateMotion');
   if (calm.matches) $$('.ring circle').forEach(c => { c.setAttribute('cx', 512); c.setAttribute('cy', 56); });
   const show = (i, move) => { const [n, d, dash, a] = THEM[i], path = $('path', them); $('.picked', them).textContent = n; path.setAttribute('d', d); path.style.strokeDasharray = dash; motions[0].setAttribute('path', i === 2 ? 'M8 56H130c30 0 30-40 60-40h130c30 0 30 40 60 40h132' : d); $('dl', them).replaceChildren(...ROW.map((r, k) => el(`<div><dt>${r}</dt><dd>${a[k]}</dd></div>`))); if (calm.matches || move) $('.ring').classList.add('go'); if (move && !calm.matches) motions.forEach(m => m.beginElement()); const l = $$('label', seg)[i]; if (l) seg.scrollLeft = l.offsetLeft - 20; };
