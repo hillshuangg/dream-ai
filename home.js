@@ -199,16 +199,6 @@
 
 /* ---- 2. Examples: everything at a glance, or one kind of business at a time ---- */
 {
-  const SETS = {
-    'Beauty': [['curls.webp', 'Curl cream', 'A woman with big healthy curls holding my curl cream in a bright bathroom', '50% 40%'], ['story-marble.webp', 'Perfume on marble', 'Put my perfume on white marble in soft window light', '50% 60%'], ['roller.webp', 'Ice roller', 'A woman in a white robe using my ice roller in a calm bathroom', '50% 40%']],
-    'Food': [['tea.webp', 'Green tea', 'A man in a dark, cozy kitchen holding a mug and my green tea tin', '50% 45%'], ['30-coffee-beans.webp', 'Coffee beans', 'Coffee beans falling past my black coffee bag, warm light from behind', '50% 55%'], ['16-burger-cover.webp', 'Cheeseburger', 'Our cheeseburger on a steel tray, cheese melting, the kitchen soft behind it', '50% 52%']],
-    'Home': [['19-string-lights-cover.webp', 'String lights', 'A man hanging my warm string lights on a balcony at dusk', '50% 50%'], ['room-after.jpg', 'Living room', 'Furnish this empty living room, keep the walls and the window as they are', '50% 66%'], ['27-candle-cover.webp', 'Candle', 'A match lighting my candle on a dark wooden stool, warm light all around', '50% 50%']],
-    'Fashion': [['city.webp', 'Street style', 'A woman on a city street showing my white sneakers, soft daylight', '50% 24%'], ['heels.webp', 'New heels', 'A smiling woman holding my pale blue heels over an open shoe box', '50% 30%'], ['28-sneaker-drop-cover.webp', 'Sneaker', 'My white sneaker landing on cracked asphalt with a puff of dust', '50% 50%']],
-    'Real estate': [['room-after.jpg', 'Living room', 'Furnish this empty living room, keep the walls and the window as they are', '50% 66%'], ['loft-after.jpg', 'Loft', 'Furnish this empty loft with a leather sofa, a wool rug and two plants', '50% 70%']],
-    'Pets': [['treat.webp', 'Dog treats', 'A woman giving her golden retriever one of my dog treats at home', '50% 48%'], ['sticker.jpg', 'Fox sticker', 'A friendly little fox sticker for my shop, thick clean lines', '50% 50%']],
-    'Jewelry': [['chain.webp', 'Gold chain', 'My thin gold necklace up close on a woman in an open white shirt, bright sun', '50% 70%'], ['sea.webp', 'By the sea', 'My thin gold necklace on a woman by the sea, bright natural light', '50% 40%']],
-    'Events': [['poster.jpg', 'Show poster', 'An event poster in huge silver letters on deep purple', '50% 38%'], ['podcast.webp', 'Podcast', 'A woman talking into a podcast microphone in a warm, dark room', '50% 40%']],
-  };
   const grid = $('.trades'), tags = $('.tags'), names = ['All', ...Object.keys(SETS)];
   const pic = ([img, , , at]) => `<img src="img/${img}" alt="" loading="lazy" style="object-position:${at}">`;
   const show = (name, focus) => {
@@ -222,11 +212,6 @@
 
 /* ---- 4. Pricing ---- */
 {
-  const PLANS = [
-    { n: 'Starter', p: 19, c: 100, e: 19, k: 'Enough for about three a day', h: '/account?plan=plan_starter#plans' },
-    { n: 'Creator', p: 49, c: 266, e: 18, k: 'Shorter wait when it’s busy', h: '/account?plan=plan_creator#plans' },
-    { n: 'Dream Max', h: '/account?plan=plan_dream_max#plans', k: 'Shortest wait when it’s busy', sizes: [{ p: 99, c: 550, e: 18 }, { p: 199, c: 1100, e: 18 }, { p: 299, c: 1500, e: 20, k: 'Shortest wait, and up to 50 ads a day' }] },
-  ], PACKS = [{ p: 10, c: 33, e: 30, h: '/account?pack=starter#credits', n: 'Small pack' }, { p: 25, c: 91, e: 27, h: '/account?pack=creator#credits', n: 'Medium pack' }, { p: 50, c: 200, e: 25, h: '/account?pack=pro#credits', n: 'Large pack' }];
   const box = $('.plans'), note = $('[data-paynote]');
   const card = (d, mode, i) => {
     const month = mode === 'month', a = el(`<article class="plan card${month && i === 1 ? ' mid' : ''}"><div class="plan-top"><h3>${d.n}</h3>${d.sizes ? `<div class="seg" role="radiogroup" aria-label="Dream Max size">${d.sizes.map((s, k) => `<label><input type="radio" name="max" value="${k}"${k ? '' : ' checked'}>$${s.p}</label>`).join('')}</div>` : ''}</div><p class="cost"></p><p class="count"></p><p class="perk"></p><a class="btn${month && i === 1 ? '' : ' light'}" href="${d.h}">${month ? `Start with ${d.n}` : `Buy for $${d.p}`}</a></article>`);
@@ -236,37 +221,6 @@
   };
   const draw = mode => { box.replaceChildren(...(mode === 'month' ? PLANS : PACKS).map((d, i) => card(d, mode, i))); note.textContent = `${mode === 'month' ? 'Cancel any time. ' : 'Nothing renews. '}Ad counts are for standard quality. For now, you need a Google account and must be in Canada or the US.`; };
   $$('input[name=pay]').forEach(r => r.addEventListener('change', () => draw(r.value))); draw('month');
-}
-
-/* ---- 5. Payback ---- */
-{
-  const PLAN = 19, money = n => '$' + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 }), cents = n => Math.round(n * 100) / 100;
-  const DIAL = [['price', 'What you sell it for', 300, 1], ['cost', 'What it costs to make and send', 300, 1], ['ads', 'Ad money for the month', 2000, 10]];
-  const shop = { price: 49, cost: 24, ads: 280 }, ui = {}, rows = $('.sum-up'), tips = $('.tips'); let idea = null;
-  const many = (n, u = 'sale') => `${n.toLocaleString('en-US')} ${u}${n === 1 ? '' : 's'}`;
-  const pace = n => n < 4 ? 'Less than one a week' : n <= 26 ? `About ${Math.round(n * 7 / 30)} a week` : `About ${Math.round(n / 30)} a day`;
-  DIAL.forEach(([k, name, max, step]) => {
-    const d = el(`<div class="dial"><label for="d-${k}">${name}</label><input class="input" id="d-${k}" type="text" inputmode="decimal" autocomplete="off"><input type="range" min="0" max="${max}" step="${step}" aria-label="${name}, slider"></div>`), [t, r] = $$('input', d);
-    const read = () => { const v = parseFloat(t.value.replace(/[^\d.]/g, '')); return isNaN(v) ? null : Math.min(99999, cents(v)); };
-    const set = v => { if (v == null) return; shop[k] = v; idea = null; draw(); };
-    r.addEventListener('input', () => set(r.valueAsNumber)); t.addEventListener('focus', () => t.select()); t.addEventListener('input', () => set(read())); t.addEventListener('blur', () => t.value = money(shop[k])); t.addEventListener('keydown', e => e.key === 'Enter' && t.blur());
-    ui[k] = { t, r, max }; $('.dials').append(d);
-  });
-  function draw() {
-    const s = { ...shop }, base = cents(shop.price - shop.cost), bill = s.ads + PLAN, needBase = base > 0 ? Math.ceil(cents(bill) / base) : null;
-    const list = []; // only when the numbers are hard on the seller
-    if (needBase === null) list.push(['price', `Try a price of ${money(Math.ceil(s.cost + Math.max(10, bill / 30)))}`]);
-    else if (needBase > 30) { const n = Math.max(2, Math.ceil(10 / base)); if (n <= 6) list.push(['set', `Sell ${n} as a set`, n]); if (s.ads) list.push(['posts', 'Post for free, no ads']); }
-    const pick = list.find(x => x[0] === idea); let unit = 'sale';
-    if (pick?.[0] === 'price') s.price = Math.ceil(s.cost + Math.max(10, bill / 30)); if (pick?.[0] === 'set') { s.price *= pick[2]; s.cost *= pick[2]; unit = 'set'; } if (pick?.[0] === 'posts') s.ads = 0;
-    const keep = cents(s.price - s.cost), owe = s.ads + PLAN, need = keep > 0 ? Math.ceil(cents(owe) / keep) : null;
-    DIAL.forEach(([k]) => { const { t, r, max } = ui[k]; if (document.activeElement !== t) t.value = money(shop[k]); r.value = shop[k]; r.setAttribute('aria-valuetext', money(shop[k])); r.style.setProperty('--at', `${Math.min(100, shop[k] / max * 100)}%`); });
-    $('.need').innerHTML = need === null ? `<strong>Nothing left over yet</strong><span>${keep < 0 ? `You lose ${money(keep)} on each one.` : 'It sells for just what it costs you.'}</span>`
-      : `<b>${need.toLocaleString('en-US')}</b><strong>${unit}${need === 1 ? '' : 's'} a month</strong><span>${pace(need)}. After that, you keep ${money(keep)} from every ${unit}.</span>`;
-    rows.replaceChildren(...[[s.ads ? 'Your ads and Starter plan' : 'Your Starter plan', money(owe)], [`Left from each ${unit}`, `${keep < 0 ? '-' : ''}${money(keep)}`]].map(([t, v]) => el(`<div><dt>${t}</dt><dd>${v}</dd></div>`)));
-    tips.replaceChildren(...(list.length ? [el(`<span>${needBase === null ? 'Your price needs to be higher than your costs.' : `${many(needBase)} is a lot to ask of ads.`}</span>`), ...list.map(x => { const b = el(`<button type="button" aria-pressed="${idea === x[0]}">${x[1]}</button>`); b.addEventListener('click', () => { idea = idea === x[0] ? null : x[0]; draw(); $$('button', tips)[list.indexOf(x)]?.focus({ preventScroll: true }); }); return b; })] : []));
-  }
-  draw();
 }
 
 /* ---- 4. Why Dreamshot: one alternative at a time ---- */
@@ -292,3 +246,6 @@
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); fit(); addEventListener('resize', fit); } }, { rootMargin: '1200px' }).observe(wall);
   new IntersectionObserver(([e]) => wall.classList.toggle('on', e.isIntersecting)).observe(wall);
 }
+
+/* ---- Words picked on the Examples page land in the prompt box ---- */
+{ const words = new URLSearchParams(location.search).get('words'); if (words) addEventListener('load', () => document.dispatchEvent(new CustomEvent('use-words', { detail: { words: words.slice(0, 600) } }))); }

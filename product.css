@@ -1,31 +1,8 @@
 /* The Product page only. Anything a second page needs belongs in system.css. */
 
-/* ---- Opening: the promise, then a map of the four steps ---- */
-.open { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 64px; }
-.open .btn { flex: none; }
-.map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 64px; }
-.map a { display: block; padding-bottom: 16px; text-decoration: none; transition: translate .4s var(--ease); }
-.map a:hover { translate: 0 -4px; }
-.map b { display: block; margin: 16px 8px 0; font-size: var(--t3); font-weight: 400; letter-spacing: var(--snug); line-height: 1.3; }
-.map small { display: block; margin-inline: 8px; font-size: var(--t2); color: var(--soft); }
-.pic { position: relative; display: flex; height: 184px; overflow: hidden; border-radius: var(--r2); background: var(--scene); }
-.pair { gap: 2px; }
-.pair img { flex: 1; min-width: 0; height: 100%; }
-.sizes { align-items: center; justify-content: center; gap: 8px; background: rgb(var(--tint) / .12); }
-.sizes img { width: 26%; aspect-ratio: var(--r); border-radius: var(--r1); }
-.sizes img:last-child { width: 36%; }
-.sold { align-items: flex-end; gap: 8px; padding: 24px 24px 0; }
-.sold i { flex: 1; height: calc(var(--v) * 100%); border-radius: var(--r1) var(--r1) 0 0; background: var(--bar-off); }
-.sold i:first-child { background: var(--live); }
-.next img { width: 100%; height: 100%; }
-.next .tag { left: 8px; bottom: 8px; font-style: normal; }
-
 /* ---- One part per step: words on the left, the thing itself on the right ---- */
 .part .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; gap: 96px; }
 .part h2 + p { margin-top: 16px; font-size: var(--t3); color: var(--soft); }
-.ticks { display: grid; gap: 8px; margin-top: 24px; }
-.ticks li { display: flex; gap: 8px; }
-.ticks .i { width: 20px; margin-top: 2px; color: var(--accent); }
 .soon { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); }
 .soon b { display: block; font-weight: 500; color: var(--text); }
 .panel { position: relative; }
@@ -40,9 +17,10 @@
 .asked { display: grid; place-items: center; padding: 16px; background: rgb(var(--tint) / .1); font-size: var(--t3); line-height: 1.4; }
 .turn .new { animation: arrive .5s var(--ease); }
 
-/* ---- Launch: one ad, three shapes ---- */
-.shapes { display: grid; grid-template-columns: 1fr 1fr 1.7fr; align-items: end; gap: 16px; padding: 16px; border-radius: var(--r2); background: var(--scene); }
+/* ---- Launch: one ad, three shapes, and what a reel covers ---- */
+.shapes { display: grid; grid-template-columns: repeat(2, minmax(0, 224px)); justify-content: center; align-items: end; gap: 24px; padding: 24px; border-radius: var(--r2); background: var(--scene); }
 .shapes img { width: 100%; aspect-ratio: var(--r); border-radius: var(--r2); }
+.shapes .reel { position: relative; }
 .shapes figcaption { margin-top: 8px; font-weight: 500; line-height: 1.4; }
 .shapes small { display: block; font-size: var(--t1); font-weight: 400; color: var(--soft); }
 
@@ -57,7 +35,11 @@
 .ads small { display: block; font-size: var(--t1); color: var(--soft); }
 .ads li > b { min-width: 56px; text-align: right; }
 .ads .leave { font-weight: 400; color: var(--soft); }
-.meter { display: block; height: 8px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--live) calc(var(--v) * 100%), rgb(var(--tint) / .09) 0); }
+.meter { position: relative; display: block; height: 8px; margin-top: 8px; border-radius: 2px; background: linear-gradient(90deg, var(--live) calc(var(--v) * 100%), rgb(var(--tint) / .09) 0); }
+
+.even .meter::after { content: ""; position: absolute; left: 35%; top: -4px; width: 2px; height: 16px; background: var(--text); } /* where an ad breaks even */
+.key { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--t1); color: var(--soft); }
+.key i { flex: none; width: 2px; height: 16px; background: var(--text); }
 
 /* ---- Extras ---- */
 .extras .pic { width: 100%; margin-bottom: 24px; }
@@ -77,7 +59,6 @@
 @media (max-width: 1020px) {
   .part .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .panel > .fine { position: static; }
-  .map { grid-template-columns: 1fr 1fr; margin-top: 40px; }
 }
 @media (min-width: 540px) and (max-width: 1020px) {
   .extras .card { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: auto 1fr auto; gap: 0 24px; }
@@ -85,16 +66,15 @@
   .extras .card > :not(.pic) { grid-column: 2; justify-self: start; }
 }
 @media (max-width: 760px) {
-  .open { flex-direction: column; align-items: flex-start; }
-  .map { gap: 8px; }
-  .map .pic { height: 120px; }
-  .map small { font-size: var(--t1); }
   .turn { gap: 8px; padding: 8px; }
   .asked { padding: 8px; font-size: var(--t1); }
-  .choose [data-make] { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .choose [data-make] { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .choose [data-make] button { justify-content: center; padding-inline: 4px; }
-  .shapes { grid-template-columns: 1fr 1fr; gap: 16px 8px; padding: 8px; }
-  .shapes figure:last-child { grid-column: 1/-1; }
+  .shapes { gap: 8px; padding: 16px; }
   .ads li { gap: 12px; }
+  .todo li { gap: 4px 12px; }
+  .todo li > img { grid-row: span 2; align-self: start; }
+  .todo li > div { grid-column: 2/-1; }
+  .todo li > b { grid-column: 2/-1; text-align: left; }
 }
 @keyframes arrive { from { opacity: .2; filter: blur(14px); } }

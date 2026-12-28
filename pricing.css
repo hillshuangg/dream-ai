@@ -1,0 +1,38 @@
+/* The Pricing page only. Anything a second page needs belongs in system.css. */
+
+/* ---- How many ads: one slider, one answer ---- */
+.finder { margin-top: 40px; }
+.finder .dials { align-content: center; }
+.finder .dial label { font-size: var(--t3); font-weight: 400; letter-spacing: var(--snug); }
+.finder .btn { align-self: flex-start; margin-top: 24px; }
+.tip { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); }
+.tip:empty { display: none; }
+
+/* ---- Every price: what it costs on the left, what you get on the right ---- */
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.offers ul { margin-top: 16px; }
+.offers a { display: grid; grid-template-columns: 1fr auto 20px; align-items: center; gap: 16px; padding-block: 16px; border-top: 1px solid var(--line); text-decoration: none; }
+.offers li:last-child a { padding-bottom: 0; }
+.offers b { display: block; font-size: var(--t4); font-weight: 400; letter-spacing: var(--tight); line-height: 1.2; }
+.offers small { display: block; white-space: nowrap; font-size: var(--t1); color: var(--soft); }
+.offers a > span + span { text-align: right; }
+.offers a > span + span b { font-size: var(--t3); letter-spacing: var(--snug); line-height: 1.7; }
+.offers .i { color: var(--soft); transition: translate .2s var(--ease); }
+.offers a:hover .i { translate: 4px 0; color: var(--text); }
+.with { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 40px; margin-top: 40px; }
+.with .ticks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+@media (max-width: 760px) {
+  .offers { grid-template-columns: minmax(0, 1fr); }
+  .with .ticks { display: grid; gap: 8px; }
+}
+
+/* ---- How many sales pay for it ---- */
+.sum-up { margin: 24px 0 0; }
+.sum-up div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.sum-up dt { color: var(--soft); }
+.sum-up dd { margin: 0; font-weight: 500; }
+.tips span { width: 100%; color: var(--soft); }
+.tips button { min-height: 44px; padding: 0 16px; border-radius: var(--r2); font-weight: 500; box-shadow: 0 0 0 1px var(--line); background: var(--glass); }
+.tips button[aria-pressed=true] { background: var(--btn); color: var(--on-btn); }
+.tips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tips:not(:empty) { margin-top: 8px; }

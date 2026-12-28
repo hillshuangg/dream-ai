@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pricing | Dreamshot</title>
+<meta name="description" content="See which plan or pack fits, what each ad costs, and how many sales pay for it. From $10.">
+<meta property="og:title" content="Tell us how many ads. We’ll tell you the price.">
+<meta property="og:description" content="See which plan or pack fits, what each ad costs, and how many sales pay for it. From $10.">
+<meta property="og:image" content="img/story-marble-wide.webp">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="pricing.css?v=12272430">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
+    <nav aria-label="Main">
+      <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a>
+    </nav>
+    <div class="top-end">
+      <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+      <a class="signin" href="/login">Sign in</a>
+      <a class="btn small" href="index.html#make">Make my ad</a>
+      <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<div id="menu" popover>
+  <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+</div>
+
+<svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
+<canvas class="aurora" aria-hidden="true"></canvas>
+<main id="main">
+
+<!-- What will it cost me? -->
+<section class="page-title">
+  <div class="wrap">
+    <h1><span class="dim">How many ads</span> do you need?</h1>
+    <p>Move the slider and we’ll show you what fits.</p>
+    <div class="calc glass finder">
+      <div class="dials card">
+        <div class="dial"><label for="many">Ads a month</label><output for="many"></output><input id="many" type="range" min="0" max="14" step="1" value="6"></div>
+        <p class="hint">Not sure? Three a week is a good start for one shop. That’s about 13 a month.</p>
+      </div>
+      <div class="answer"><p class="need" aria-live="polite"></p><p class="tip"></p><a class="btn" id="lead" href="/account"></a></div>
+    </div>
+  </div>
+  <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
+</section>
+
+<!-- Every price: a price and what you get for it, nothing else -->
+<section id="prices">
+  <div class="wrap">
+    <header class="head split"><h2><span class="dim">All</span> prices</h2>
+      <div class="seg" role="radiogroup" aria-label="Quality"><label><input type="radio" name="sharp" value="30" checked>Standard</label><label><input type="radio" name="sharp" value="50">Extra sharp</label></div>
+    </header>
+    <div class="glass offers">
+      <div class="card"><h3>Every month</h3><p>Cancel any time.</p><ul data-list="month"></ul></div>
+      <div class="card"><h3>Pay once</h3><p>Ads don’t expire. You can add a pack to any plan.</p><ul data-list="once"></ul></div>
+    </div>
+    <div class="with"><h3>With every plan and pack</h3><ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>No watermark</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Yours to use for your shop or clients</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Your credits back if a picture can’t be made</li></ul></div>
+  </div>
+</section>
+
+<!-- Is it worth it? -->
+<section id="payback">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">How many sales</span> pay for it?</h2><p>Type in your prices and we’ll work it out.</p></header>
+    <div class="calc glass">
+      <div class="dials card"></div>
+      <div class="answer">
+        <p class="need" aria-live="polite"></p>
+        <dl class="sum-up"></dl>
+        <div class="tips"></div>
+      </div>
+    </div>
+    <p class="fine">This is a guide, not a promise. Ad money goes to Instagram or Facebook, not to us. <a href="guide-budget.html">How much to spend on ads</a></p>
+  </div>
+</section>
+
+<!-- Questions: only about paying. The homepage has the short version -->
+<section id="questions">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">Before</span> you pay</h2></header>
+    <details name="q"><summary>What is a credit?</summary><p>It’s what you spend to make a picture. A standard one takes 30 credits and an extra sharp one takes 50. You see the price before you press.</p></details>
+    <details name="q"><summary>What happens to ads I don’t use?</summary><p>On a monthly plan, they don’t carry over to the next month. Ads from a pack don’t expire.</p></details>
+    <details name="q"><summary>What if I run out?</summary><p>Nothing extra is charged. Add a pack to any plan, or wait for next month.</p></details>
+    <details name="q"><summary>When am I charged, and how do I stop?</summary><p>You’re charged the day you start, then once a month at the same price. To stop, open Manage plan on your account page. You keep the month you’ve paid for.</p></details>
+    <details name="q"><summary>Can I get a refund?</summary><p>Yes, within 14 days of paying, if you haven’t used any credits. Once you’ve made one picture, that payment can’t be refunded.</p></details>
+    <details name="q"><summary>Is there a daily limit?</summary><p>Yes, up to 50 pictures in any 24 hours. It can be lower for new accounts and extra sharp pictures.</p></details>
+    <details name="q"><summary>Who can buy, and are there other fees?</summary><p>For now, you need a Google account and a card from Canada or the US. We add no other fees. Prices are in US dollars, so your bank may charge a conversion fee.</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap"><h2><span class="dim">Just want to try it?</span> Start with $10</h2><a class="btn" href="/account?pack=starter#credits">Buy the small pack</a><p class="fine">Up to 33 ads. You pay once and nothing renews.</p></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+    <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
+    <div class="cols">
+      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="guide-photo.html">Take a good photo</a><a href="guide-budget.html">How much to spend</a><a href="guide-sizes.html">Picture sizes</a><a href="guide-results.html">Is my ad working?</a><a href="learn.html">All guides and help</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Company</button></h2><div class="links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a></div></div>
+    </div>
+    </div>
+    <div class="foot"><p class="fine">Dreamshot. For adults 18 and over. Not affiliated with or endorsed by our AI providers or any model maker. Model names and logos are trademarks of their owners.</p></div>
+  </div>
+</footer>
+<div class="toast" role="status"></div>
+<script src="aurora.js?v=12272430"></script>
+<script src="system.js?v=12272430"></script>
+<script src="prices.js?v=12272430"></script>
+<script src="pricing.js?v=12272430"></script>
+</body>
+</html>

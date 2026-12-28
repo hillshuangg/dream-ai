@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Examples | Dreamshot</title>
+<meta name="description" content="Browse example ads for your kind of business and use the words to make one like them.">
+<meta property="og:title" content="Find a look. Make it yours.">
+<meta property="og:description" content="Browse example ads for your kind of business and use the words to make one like them.">
+<meta property="og:image" content="img/story-marble-wide.webp">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="examples.css?v=12272430">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
+    <nav aria-label="Main">
+      <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a>
+    </nav>
+    <div class="top-end">
+      <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+      <a class="signin" href="/login">Sign in</a>
+      <a class="btn small" href="index.html#make">Make my ad</a>
+      <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<div id="menu" popover>
+  <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+</div>
+
+<svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
+<canvas class="aurora" aria-hidden="true"></canvas>
+<main id="main">
+
+<!-- What could mine look like? -->
+<section class="page-title" id="gallery">
+  <div class="wrap">
+    <h1><span class="dim">Find a look.</span> Make it yours.</h1>
+    <p>Pick a picture to get the words for one like it.</p>
+    <div class="tabs tags" role="group" aria-label="Filter by business"></div>
+    <div class="looks" data-gallery></div>
+    <button type="button" class="btn light all" hidden></button>
+    <p class="sr" aria-live="polite" data-news></p>
+    <p class="fine">Made with AI. The people and products aren’t real. Some pictures are stills from our sample videos.</p>
+  </div>
+  <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
+</section>
+
+<!-- What should my ad show? Start from the question shoppers ask -->
+<section id="ask-first">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">What do shoppers</span> ask you most?</h2><p>Let your next picture answer it. Pick a question to get the words.</p></header>
+    <div class="looks three" data-asks></div>
+  </div>
+</section>
+
+<!-- How far does one photo go? -->
+<section id="week">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">One photo,</span> a week of posts</h2><p>Same bottle, new place each day. Keep the one that sells best.</p></header>
+    <ul class="looks days"><li class="start"><img src="img/story-desk.webp" alt="" loading="lazy" style="object-position:60% 50%"><b>Your photo</b><small>One is enough</small></li><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 62%"><b>Monday</b><small>Morning light</small></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><b>Tuesday</b><small>On marble</small></li><li><img src="img/story-sky-close.webp" alt="" loading="lazy" style="object-position:50% 50%"><b>Wednesday</b><small>Up close</small></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><b>Thursday</b><small>Midnight</small></li><li><img src="img/story-sky-podium.webp" alt="" loading="lazy" style="object-position:50% 50%"><b>Friday</b><small>On a stand</small></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><b>Saturday</b><small>Warm sand</small></li><li><img src="img/story-sky-arch.webp" alt="" loading="lazy" style="object-position:50% 50%"><b>Sunday</b><small>In an arch</small></li></ul>
+  </div>
+</section>
+
+<!-- Nothing like yours? -->
+<section id="words">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">Not sure what to say?</span> Start here</h2><p>Good words say three things: what it is, where it is and the light.</p></header>
+    <div class="calc glass">
+      <div class="dials card">
+        <div class="ask"><label for="thing">What do you sell?</label><input class="input" id="thing" type="text" maxlength="60" autocomplete="off" placeholder="candle"></div>
+        <div class="ask"><p id="where">Where is it?</p><div class="picks" role="group" aria-labelledby="where" data-part="place"></div></div>
+        <div class="ask"><p id="light">What’s the light like?</p><div class="picks" role="group" aria-labelledby="light" data-part="light"></div></div>
+      </div>
+      <div class="answer"><p class="line-label">Your words</p><p class="built" aria-live="polite"></p><a class="btn" data-use href="index.html#make">Use these words</a></div>
+    </div>
+    <p class="fine">Next, add your photo. It works best with one whole product near a window. <a href="guide-photo.html">See the photo guide</a></p>
+  </div>
+</section>
+<dialog class="look" aria-labelledby="look-name">
+  <div class="look-pic"><img alt=""><div class="seg" role="radiogroup" aria-label="Picture"><label><input type="radio" name="when" value="before">Before</label><label><input type="radio" name="when" value="after" checked>After</label></div></div>
+  <div class="look-text">
+    <h2 id="look-name"></h2>
+    <p class="line-label">Words for one like it</p>
+    <p class="built"></p>
+    <p class="hint">Change the product to yours. The rest can stay.</p>
+    <a class="btn" data-use autofocus href="index.html#make">Use these words</a>
+    <div class="turns"><button type="button" class="btn light small" data-go="-1">Previous</button><button type="button" class="btn light small" data-go="1">Next</button></div>
+  </div>
+  <button type="button" class="shut" aria-label="Close"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+</dialog>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+    <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
+    <div class="cols">
+      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="guide-photo.html">Take a good photo</a><a href="guide-budget.html">How much to spend</a><a href="guide-sizes.html">Picture sizes</a><a href="guide-results.html">Is my ad working?</a><a href="learn.html">All guides and help</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Company</button></h2><div class="links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a></div></div>
+    </div>
+    </div>
+    <div class="foot"><p class="fine">Dreamshot. For adults 18 and over. Not affiliated with or endorsed by our AI providers or any model maker. Model names and logos are trademarks of their owners.</p></div>
+  </div>
+</footer>
+<div class="toast" role="status"></div>
+<script src="aurora.js?v=12272430"></script>
+<script src="system.js?v=12272430"></script>
+<script src="looks.js?v=12272430"></script>
+<script src="examples.js?v=12272430"></script>
+</body>
+</html>

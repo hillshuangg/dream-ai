@@ -1,0 +1,53 @@
+/* The Examples page only. Anything a second page needs belongs in system.css. */
+
+/* ---- The pictures ---- */
+.page-title .tags { margin-top: 40px; }
+.looks { display: grid; align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+.looks button { display: block; width: 100%; }
+.looks span { display: block; overflow: hidden; border-radius: var(--r3); }
+.looks img { width: 100%; aspect-ratio: 4/5; transition: scale 1.1s var(--ease); }
+.looks button:hover img { scale: 1.06; }
+.looks b { display: block; margin-top: 12px; font-weight: 500; line-height: 1.4; }
+.looks small { font-size: var(--t1); color: var(--soft); }
+
+.looks li img { border-radius: var(--r3); }
+.looks b + small { display: block; }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.three img { aspect-ratio: 1; }
+.three b { font-size: var(--t3); font-weight: 400; letter-spacing: var(--snug); }
+.three small { font-size: var(--t2); }
+.days .start img { outline: 2px solid var(--accent); outline-offset: -2px; }
+.all { margin-top: 32px; }
+
+/* ---- One picture, up close ---- */
+.look { width: min(880px, 100% - 2 * var(--side)); max-height: calc(100dvh - 32px); margin: auto; padding: 8px; border: 0; border-radius: var(--r3); background: var(--pop); color: var(--text); box-shadow: var(--edge), 0 24px 60px var(--fall); }
+.look::backdrop { background: rgb(var(--shade) / .7); backdrop-filter: blur(8px); }
+.look[open] { display: grid; grid-template-columns: 1fr 1fr; }
+.look-pic { position: relative; }
+.look-pic .seg { position: absolute; left: 12px; bottom: 12px; background: var(--pop); }
+.look-pic img { width: 100%; height: 100%; max-height: 640px; aspect-ratio: 4/5; border-radius: var(--r2); }
+.look-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px 32px; }
+.look h2 { margin-bottom: 24px; font-size: var(--t4); }
+.line-label { font-size: var(--t1); color: var(--soft); }
+.built { margin-top: 8px; font-size: var(--t3); line-height: 1.4; letter-spacing: var(--snug); }
+.look .hint { margin-top: 16px; }
+:is(.look, .answer) [data-use] { align-self: flex-start; margin-top: 24px; }
+.turns { display: flex; gap: 8px; margin-top: 24px; }
+.shut { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r2); }
+.shut:hover { background: var(--glass); }
+
+/* ---- Not sure what to say ---- */
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.picks button { min-height: 44px; padding: 0 16px; border-radius: var(--r2); background: rgb(var(--tint) / .07); box-shadow: var(--edge); font-weight: 500; }
+.picks [aria-pressed=true] { background: rgb(var(--tint) / .17); box-shadow: inset 0 0 0 1px rgb(var(--tint) / .42); }
+.answer .built { font-size: var(--t4); line-height: 1.3; letter-spacing: var(--tight); }
+@media (max-width: 760px) {
+  .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
+  .three b { font-size: var(--t2); font-weight: 500; }
+  .three small { font-size: var(--t1); }
+  .picks button { padding-inline: 12px; }
+  .look[open] { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .look-pic img { max-height: 44dvh; aspect-ratio: auto; }
+  .look-text { padding: 24px 16px 16px; }
+  .shut { background: var(--bar); }
+}

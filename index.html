@@ -13,8 +13,8 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
-<link rel="stylesheet" href="system.css?v=12272110">
-<link rel="stylesheet" href="home.css?v=12272110">
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="home.css?v=12272430">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
     <nav aria-label="Main">
-      <a href="product.html">Product</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#questions">Learn</a>
+      <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a>
     </nav>
     <div class="top-end">
       <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
@@ -34,7 +34,7 @@
   </div>
 </header>
 <div id="menu" popover>
-  <a href="product.html">Product</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#questions">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+  <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
 </div>
 
 <svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
@@ -123,6 +123,7 @@
     <div class="tags tabs" role="group" aria-label="Filter by business"></div>
     <div class="trades"></div>
     <p class="fine">Made with AI. The people and products aren’t real. Some pictures are stills from our sample videos.</p>
+    <a class="btn light more" href="examples.html">See all examples</a>
   </div>
 </section>
 
@@ -141,23 +142,7 @@
   </div>
 </section>
 
-<!-- 5. Is it worth it? -->
-<section id="payback">
-  <div class="wrap">
-    <header class="head"><h2><span class="dim">How many sales</span> cover your ad costs?</h2><p>Type in your prices and we’ll work it out.</p></header>
-    <div class="calc glass">
-      <div class="dials card"></div>
-      <div class="answer">
-        <p class="need" aria-live="polite"></p>
-        <dl class="sum-up"></dl>
-        <div class="tips"></div>
-      </div>
-    </div>
-    <p class="fine">This is a guide, not a promise. Ad money goes to Instagram or Facebook, not to us. <a href="/guides/how-much-to-spend-on-ads">How much to spend on ads</a></p>
-  </div>
-</section>
-
-<!-- 6. What does it cost? -->
+<!-- 5. What does it cost? -->
 <section id="pricing">
   <div class="wrap">
     <header class="head split"><div><h2><span class="dim">Pricing.</span> Pay for the ads you need</h2></div>
@@ -165,11 +150,11 @@
     </header>
     <div class="plans glass grid"></div>
     <p class="fine" data-paynote></p>
-
+    <a class="btn light more" href="pricing.html">Help me choose</a>
   </div>
 </section>
 
-<!-- 7. Questions -->
+<!-- 6. Questions -->
 <section id="questions">
   <div class="wrap">
     <header class="head"><h2><span class="dim">Common</span> questions</h2><div class="topics tabs" role="group" aria-label="Topic"><button type="button" data-topic="ads" aria-pressed="true">Your ads</button><button type="button" data-topic="pay" aria-pressed="false">Paying</button><button type="button" data-topic="photos" aria-pressed="false">Your photos</button></div></header>
@@ -184,16 +169,12 @@
         <details name="q"><summary>What if I don’t like the result?</summary><p>Change the words and try again. Each try uses credits, even if you don’t like the result.</p></details>
         <details name="q"><summary>Can I use the ads for my business?</summary><p>Yes, and for client work too. AI pictures may not be protected by copyright. Leave out logos, characters and trademarks you don’t have rights to.</p></details>
         <details name="q"><summary>Will my product look exactly the same?</summary><p>Not always. AI can change small details, so check things like the label before you post.</p></details>
-        <details name="q"><summary>What makes a good photo?</summary><p>Show one whole product, near a window, with lamps and flash off. <a href="/guides/product-photos-with-your-phone">See the photo guide</a></p></details>
+        <details name="q"><summary>What makes a good photo?</summary><p>Show one whole product, near a window, with lamps and flash off. <a href="guide-photo.html">See the photo guide</a></p></details>
         <details name="q"><summary>Why not just use a chatbot?</summary><p>You can, if you like writing long instructions. Here you add a photo, say how it should look and see the price first.</p></details>
       </div>
       <div data-topic="pay" hidden>
         <details name="q"><summary>Is there a free trial?</summary><p>No. The cheapest way to try it is the $10 pack. You pay once and get up to 33 ads. Our <a href="/tools">four photo tools</a> are free.</p></details>
-        <details name="q"><summary>Can I get a refund?</summary><p>Yes, within 14 days of paying, if you haven’t used any credits. Once you’ve made one picture, that payment can’t be refunded.</p></details>
-        <details name="q"><summary>How do I cancel?</summary><p>Open Manage plan on your account page. You keep the month you’ve paid for and aren’t charged again.</p></details>
-        <details name="q"><summary>What if I run out, or have some left?</summary><p>Add a pack, or wait for next month. Unused plan credits don’t carry over. Pack credits don’t expire.</p></details>
-        <details name="q"><summary>What is a credit?</summary><p>Credits are what you spend to make pictures. A standard one takes 30 and an extra sharp one takes 50. Each month, Starter gives you 3,000, Creator 8,000, and Dream Max 16,500 or more.</p></details>
-        <details name="q"><summary>When am I charged, and are there other fees?</summary><p>The day you start, then monthly at the same price. We add no other fees. Prices are in US dollars, so your bank may charge a conversion fee.</p></details>
+        <details name="q"><summary>Can I cancel or get a refund?</summary><p>Cancel any time and keep the month you’ve paid for. You can get a refund within 14 days if you haven’t used any credits. <a href="pricing.html#questions">More about paying</a></p></details>
       </div>
       <div data-topic="photos" hidden>
         <details name="q"><summary>Who can see what I upload?</summary><p>Other people using Dreamshot can’t see it, but our AI provider gets a copy to make your ad. We keep your finished ads until you delete your account.</p></details>
@@ -217,8 +198,8 @@
     <div class="foot-top">
     <a class="brand" href="#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
     <div class="cols">
-      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="/tools">Free photo tools</a></div></div>
-      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="/guides/product-photos-with-your-phone">Take a good photo</a><a href="/guides/how-much-to-spend-on-ads">How much to spend</a><a href="/guides/picture-sizes">Picture sizes</a><a href="/learn">All guides and help</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="guide-photo.html">Take a good photo</a><a href="guide-budget.html">How much to spend</a><a href="guide-sizes.html">Picture sizes</a><a href="guide-results.html">Is my ad working?</a><a href="learn.html">All guides and help</a></div></div>
       <div><h2><button type="button" aria-expanded="true" disabled>Company</button></h2><div class="links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
       <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a></div></div>
     </div>
@@ -228,9 +209,11 @@
 </footer>
 <div class="preview" role="group" aria-label="Preview the prompt box"><span>Preview</span><button type="button" data-later="0" aria-pressed="true">At launch</button><button type="button" data-later="1" aria-pressed="false">After launch</button><button type="button" data-later="10" aria-pressed="false">With 10 files</button></div>
 <div class="toast" role="status"></div>
-<script src="aura.js?v=12272110"></script>
-<script src="aurora.js?v=12272110"></script>
-<script src="system.js?v=12272110"></script>
-<script src="home.js?v=12272110"></script>
+<script src="aura.js?v=12272430"></script>
+<script src="aurora.js?v=12272430"></script>
+<script src="system.js?v=12272430"></script>
+<script src="looks.js?v=12272430"></script>
+<script src="prices.js?v=12272430"></script>
+<script src="home.js?v=12272430"></script>
 </body>
 </html>

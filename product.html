@@ -13,8 +13,8 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
-<link rel="stylesheet" href="system.css?v=12272110">
-<link rel="stylesheet" href="product.css?v=12272110">
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="product.css?v=12272430">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
     <nav aria-label="Main">
-      <a href="product.html">Product</a><a href="index.html#examples">Examples</a><a href="index.html#pricing">Pricing</a><a href="index.html#questions">Learn</a>
+      <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a>
     </nav>
     <div class="top-end">
       <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
@@ -34,7 +34,7 @@
   </div>
 </header>
 <div id="menu" popover>
-  <a href="product.html">Product</a><a href="index.html#examples">Examples</a><a href="index.html#pricing">Pricing</a><a href="index.html#questions">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+  <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
 </div>
 
 <svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
@@ -62,16 +62,16 @@
 <section class="part" id="create">
   <div class="wrap">
     <div>
-      <h2><span class="dim">Create</span> an ad from one photo</h2>
-      <p>Add a photo and say how it should look. No photo? Just use words.</p>
-      <ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Usually under a minute</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>30¢ or less a picture</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>No watermark</li></ul>
+      <h2><span class="dim">Create</span> more than product ads</h2>
+      <p>Design a poster, draw a sticker or furnish an empty room.</p>
+      <ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Start with a photo, or just words</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Choose square, tall or wide</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Go extra sharp for 50¢ or less</li></ul>
     </div>
     <div class="panel">
       <div class="glass">
         <div class="turn">
-          <figure class="from"><img src="img/story-desk.webp" alt="A perfume bottle on a messy desk"><figcaption>Your photo</figcaption></figure>
+          <figure class="from"><p class="asked">“An event poster in huge silver letters on deep purple”</p><figcaption>Your words</figcaption></figure>
           <i class="to" aria-hidden="true"></i>
-          <figure class="made"><img src="img/story-marble.webp" alt="The same bottle on white marble" style="object-position:50% 60%"><figcaption>Your ad</figcaption></figure>
+          <figure class="made"><img src="img/poster.jpg" alt="A purple poster with silver letters" style="object-position:50% 40%"><figcaption>Your ad</figcaption></figure>
         </div>
         <div class="choose"><p id="ask">Pick one to see</p><div role="group" aria-labelledby="ask" data-make></div></div>
         <p class="sr" aria-live="polite" data-news></p>
@@ -85,16 +85,15 @@
 <section class="part" id="launch">
   <div class="wrap">
     <div>
-      <h2><span class="dim">Launch</span> it where people look</h2>
-      <p>Pick the shape that fits, download your ad and post it like any other picture.</p>
+      <h2><span class="dim">Launch</span> without losing the good part</h2>
+      <p>Reels cover the top and bottom of your ad with buttons and text. Keep your product in the middle.</p>
       <p class="soon"><b>Coming soon</b>Posting straight from Dreamshot.</p>
     </div>
     <div class="panel">
       <div class="glass">
         <div class="shapes">
-          <figure><img src="img/story-night.webp" alt="The perfume ad as a square" loading="lazy" style="--r:1"><figcaption>Square<small>Feed and shop</small></figcaption></figure>
-          <figure><img src="img/story-night.webp" alt="The same ad, tall" loading="lazy" style="--r:.5625"><figcaption>Tall<small>Stories and reels</small></figcaption></figure>
-          <figure><img src="img/story-night-wider.webp" alt="The same ad, wide" loading="lazy" style="--r:1.778"><figcaption>Wide<small>YouTube and banners</small></figcaption></figure>
+          <figure><img src="img/16-burger-cover.webp" alt="A burger ad as a square" loading="lazy" style="--r:1"><figcaption>Square<small>Feed and shop</small></figcaption></figure>
+          <figure><span class="reel"><img src="img/16-burger-cover.webp" alt="The same ad, tall. Stripes mark the top and bottom, where a reel covers it. The burger sits clear in the middle." loading="lazy" style="--r:.5625"></span><figcaption>Tall<small>Reels</small></figcaption></figure>
         </div>
       </div>
     </div>
@@ -105,16 +104,17 @@
 <section class="part" id="track">
   <div class="wrap">
     <div>
-      <h2><span class="dim">Track</span> which ad sells</h2>
-      <p>Connect your Instagram and Facebook ads to see what each one sold.</p>
+      <h2><span class="dim">Track</span> what each $1 brings back</h2>
+      <p>An ad can sell and still lose money. See which ones really paid off.</p>
       <ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>We can see your ads, not change them</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>We never see your password</li></ul>
     </div>
     <div class="panel">
       <div class="glass"><div class="card">
-        <p class="total"><b>$686</b> sold from $280 in ads</p>
-        <ul class="ads"><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 62%"><div><b>Morning light</b><i class="meter" style="--v:1"></i></div><b>$392</b></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Marble</b><i class="meter" style="--v:0.5"></i></div><b>$196</b></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Warm sand</b><i class="meter" style="--v:0.25"></i></div><b>$98</b></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Midnight</b><i class="meter" style="--v:0"></i></div><b>$0</b></li></ul>
+        <p class="total"><b>2 of 4 ads</b> made money</p>
+        <p class="key"><i aria-hidden="true"></i>Past this line, the ad made money</p>
+        <ul class="ads even"><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Morning light</b><i class="meter" style="--v:1"></i></div><b>$5.60</b></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Marble</b><i class="meter" style="--v:0.5"></i></div><b>$2.80</b></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Warm sand</b><i class="meter" style="--v:0.25"></i></div><b>$1.40</b></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Midnight</b><i class="meter" style="--v:0"></i></div><b>$0</b></li></ul>
       </div></div>
-      <p class="fine">Sample numbers. Each ad cost $70.</p>
+      <p class="fine">Sample numbers, for a $49 bottle that costs $24 to make and send. It breaks even at $1.96.</p>
     </div>
   </div>
 </section>
@@ -123,14 +123,15 @@
 <section class="part" id="grow">
   <div class="wrap">
     <div>
-      <h2><span class="dim">Grow</span> what’s working</h2>
-      <p>Get a clear next step for each ad, and the reason why. You decide what to do.</p>
+      <h2><span class="dim">Grow</span> without guessing</h2>
+      <p>Each ad gets one next step and the reason why. You decide.</p>
+      <ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Looks at two weeks, not one good day</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Adds a little money at a time</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Says so when it’s too early to tell</li></ul>
       <p class="soon"><b>Coming soon</b>Making the change with one tap. For now, you do it in Meta’s Ads Manager.</p>
     </div>
     <div class="panel">
       <div class="glass"><div class="card">
         <p class="total"><b>2 changes</b> to make this week</p>
-        <ul class="ads"><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 62%"><div><b>Morning light</b><small>Sold 8, your best one</small></div><b>Add $1 a day</b></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Midnight</b><small>Spent $70, sold nothing</small></div><b>Pause it</b></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Marble</b><small>Sold 4 so far</small></div><b class="leave">Leave it</b></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Warm sand</b><small>Sold 2, too early to tell</small></div><b class="leave">Leave it</b></li></ul>
+        <ul class="ads todo"><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 62%"><div><b>Morning light</b><small>8 sales, well past the line</small></div><b>Add $1 a day</b></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Midnight</b><small>$70 spent, no sales</small></div><b>Pause it</b></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Marble</b><small>Paying off, but only 4 sales</small></div><b class="leave">Leave it</b></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Warm sand</b><small>2 sales, too early to tell</small></div><b class="leave">Leave it</b></li></ul>
       </div></div>
       <p class="fine">Sample advice, for the same four ads.</p>
     </div>
@@ -167,7 +168,6 @@
     <header class="head"><h2><span class="dim">Common</span> questions</h2></header>
     <details name="q"><summary>Do I need to pay for ads?</summary><p>No. You can post your picture for free, like any other. Track and Grow are for paid ads on Instagram and Facebook that are set up to get purchases.</p></details>
     <details name="q"><summary>Can Dreamshot spend my money?</summary><p>No. It can see what your ads spent and sold, but it can’t start, change or pause them. You pay Meta for showing your ads, not us.</p></details>
-    <details name="q"><summary>When will I know which ad is best?</summary><p>Give new ads at least a week. Suggestions look at your last 14 days, and tell you when it’s too early to say.</p></details>
     <details name="q" id="connect"><summary>How do I connect Claude or ChatGPT?</summary><p>Add Dreamshot as a connector in your assistant’s settings, then sign in to approve it. It uses your credits to make ads, but it can’t buy more or see your payment details.</p></details>
   </div>
 </section>
@@ -182,8 +182,8 @@
     <div class="foot-top">
     <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
     <div class="cols">
-      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="index.html#examples">Examples</a><a href="index.html#pricing">Pricing</a><a href="/tools">Free photo tools</a></div></div>
-      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="/guides/product-photos-with-your-phone">Take a good photo</a><a href="/guides/how-much-to-spend-on-ads">How much to spend</a><a href="/guides/picture-sizes">Picture sizes</a><a href="/learn">All guides and help</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="guide-photo.html">Take a good photo</a><a href="guide-budget.html">How much to spend</a><a href="guide-sizes.html">Picture sizes</a><a href="guide-results.html">Is my ad working?</a><a href="learn.html">All guides and help</a></div></div>
       <div><h2><button type="button" aria-expanded="true" disabled>Company</button></h2><div class="links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
       <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a></div></div>
     </div>
@@ -192,8 +192,8 @@
   </div>
 </footer>
 <div class="toast" role="status"></div>
-<script src="aurora.js?v=12272110"></script>
-<script src="system.js?v=12272110"></script>
-<script src="product.js?v=12272110"></script>
+<script src="aurora.js?v=12272430"></script>
+<script src="system.js?v=12272430"></script>
+<script src="product.js?v=12272430"></script>
 </body>
 </html>

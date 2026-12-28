@@ -2,10 +2,9 @@
 /* ---- Create: pick what to make, see what goes in and what comes out ---- */
 {
   const MAKE = [ // [name, the photo and what it shows, or the words, the ad and what it shows, where to crop it]
-    { name: 'Product', from: ['img/story-desk.webp', 'A perfume bottle on a messy desk'], made: ['img/story-marble.webp', 'The same bottle on white marble', '50% 60%'] },
-    { name: 'Room', from: ['img/room-before.jpg', 'An empty living room'], made: ['img/room-after.jpg', 'The same room, furnished', '50% 66%'] },
     { name: 'Poster', words: 'An event poster in huge silver letters on deep purple', made: ['img/poster.jpg', 'A purple poster with silver letters', '50% 40%'] },
     { name: 'Sticker', words: 'A friendly little fox sticker for my shop, thick clean lines', made: ['img/sticker.jpg', 'A fox sticker with thick clean lines', '50% 50%'] },
+    { name: 'Room', from: ['img/room-before.jpg', 'An empty living room'], made: ['img/room-after.jpg', 'The same room, furnished', '50% 66%'] },
   ];
   const from = $('.from'), made = $('.made'), box = $('[data-make]');
   const pic = ([src, alt, at = '50% 50%']) => { const i = el(`<img class="new" alt="${alt}" style="object-position:${at}">`); i.src = src; return i; };
@@ -20,8 +19,6 @@
   const open = () => { if (location.hash === '#connect') $('#connect').open = true; };
   addEventListener('hashchange', open); $$('a[href="#connect"]').forEach(a => a.addEventListener('click', () => { $('#connect').open = true; })); open();
 }
-/* ---- One solid button at a time: the header's waits until the first one has scrolled away ---- */
-new IntersectionObserver(([e]) => $('.top').classList.toggle('past', !e.isIntersecting)).observe($('#lead'));
 /* ---- Which tool: from each company's own site, December 27, 2026. No prices, they change every week ---- */
 {
   const ROW = ['Made for', 'Best at', 'To start', 'Pick it if'], THEM = {
