@@ -13,8 +13,8 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
-<link rel="stylesheet" href="system.css?v=12271701">
-<link rel="stylesheet" href="home.css?v=12271701">
+<link rel="stylesheet" href="system.css?v=12272110">
+<link rel="stylesheet" href="home.css?v=12272110">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a>
+      <a href="product.html">Product</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#questions">Learn</a>
     </nav>
     <div class="top-end">
       <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
@@ -34,7 +34,7 @@
   </div>
 </header>
 <div id="menu" popover>
-  <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+  <a href="product.html">Product</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#questions">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
 </div>
 
 <svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
@@ -214,22 +214,23 @@
 
 <footer>
   <div class="wrap">
+    <div class="foot-top">
     <a class="brand" href="#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
     <div class="cols">
-      <div><h2><button type="button" aria-expanded="true" disabled>Product</button></h2><div class="links"><a href="/features/create">Create</a><a href="/features/launch">Launch</a><a href="/features/track">Track</a><a href="/features/grow">Grow</a><a href="/templates">Templates</a><a href="/effects">Effects</a><a href="/tools">Free photo tools</a></div></div>
-      <div><h2><button type="button" aria-expanded="true" disabled>Who it’s for</button></h2><div class="links"><a href="/business/beauty">Beauty</a><a href="/business/fashion">Fashion</a><a href="/business/jewelry">Jewelry</a><a href="/business/food-and-drink">Food and drink</a><a href="/business/home-decor">Home and decor</a><a href="/business/pets">Pets</a><a href="/business/real-estate">Real estate</a><a href="/business/services">Services</a></div></div>
-      <div><h2><button type="button" aria-expanded="true" disabled>Where you sell</button></h2><div class="links"><a href="/sell-on/instagram">Instagram</a><a href="/sell-on/facebook">Facebook</a><a href="/sell-on/tiktok">TikTok</a><a href="/sell-on/etsy">Etsy</a><a href="/sell-on/shopify">Shopify</a><a href="/sell-on/amazon">Amazon</a></div></div>
-      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="/guides">Guides</a><a href="/help">Help center</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
-      <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a><a href="/models">AI models</a><a href="/connect">Use with AI</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="/guides/product-photos-with-your-phone">Take a good photo</a><a href="/guides/how-much-to-spend-on-ads">How much to spend</a><a href="/guides/picture-sizes">Picture sizes</a><a href="/learn">All guides and help</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Company</button></h2><div class="links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a></div></div>
+    </div>
     </div>
     <div class="foot"><p class="fine">Dreamshot. For adults 18 and over. Not affiliated with or endorsed by our AI providers or any model maker. Model names and logos are trademarks of their owners.</p></div>
   </div>
 </footer>
 <div class="preview" role="group" aria-label="Preview the prompt box"><span>Preview</span><button type="button" data-later="0" aria-pressed="true">At launch</button><button type="button" data-later="1" aria-pressed="false">After launch</button><button type="button" data-later="10" aria-pressed="false">With 10 files</button></div>
 <div class="toast" role="status"></div>
-<script src="aura.js?v=12271701"></script>
-<script src="aurora.js?v=12271701"></script>
-<script src="system.js?v=12271701"></script>
-<script src="home.js?v=12271701"></script>
+<script src="aura.js?v=12272110"></script>
+<script src="aurora.js?v=12272110"></script>
+<script src="system.js?v=12272110"></script>
+<script src="home.js?v=12272110"></script>
 </body>
 </html>

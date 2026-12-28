@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Product | Dreamshot</title>
+<meta name="description" content="Make ads from one product photo, post them anywhere, and see which ones sell.">
+<meta property="og:title" content="Make your ads. Know which ones sell.">
+<meta property="og:description" content="Make ads from one product photo, post them anywhere, and see which ones sell.">
+<meta property="og:image" content="img/story-marble-wide.webp">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
+<link rel="stylesheet" href="system.css?v=12272110">
+<link rel="stylesheet" href="product.css?v=12272110">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
+    <nav aria-label="Main">
+      <a href="product.html">Product</a><a href="index.html#examples">Examples</a><a href="index.html#pricing">Pricing</a><a href="index.html#questions">Learn</a>
+    </nav>
+    <div class="top-end">
+      <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+      <a class="signin" href="/login">Sign in</a>
+      <a class="btn small" href="index.html#make">Make my ad</a>
+      <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<div id="menu" popover>
+  <a href="product.html">Product</a><a href="index.html#examples">Examples</a><a href="index.html#pricing">Pricing</a><a href="index.html#questions">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+</div>
+
+<svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
+<canvas class="aurora" aria-hidden="true"></canvas>
+<main id="main">
+
+<!-- What can it do? The promise, one button, and a map of the page -->
+<section class="page-title" id="top">
+  <div class="wrap">
+    <header class="open">
+      <div><h1><span class="dim">Make your ads.</span> Know which ones sell.</h1><p>Turn one product photo into ads, then see which ones bring in sales.</p></div>
+      <a class="btn" id="lead" href="index.html#make">Make my ad</a>
+    </header>
+    <nav class="map" aria-label="The four steps">
+      <a class="glass" href="#create"><span class="pic pair" aria-hidden="true"><img src="img/story-desk.webp" alt="" style="object-position:60% 50%"><img src="img/story-marble.webp" alt="" style="object-position:50% 60%"></span><b>Create</b><small>Make the ad</small></a>
+      <a class="glass" href="#launch"><span class="pic sizes" aria-hidden="true"><img src="img/story-night.webp" alt="" style="--r:1"><img src="img/story-night.webp" alt="" style="--r:.5625"><img src="img/story-night-wider.webp" alt="" style="--r:1.778"></span><b>Launch</b><small>Post it anywhere</small></a>
+      <a class="glass" href="#track"><span class="pic sold" aria-hidden="true"><i style="--v:1"></i><i style="--v:.5"></i><i style="--v:.25"></i><i style="--v:.04"></i></span><b>Track</b><small>See what sells</small></a>
+      <a class="glass" href="#grow"><span class="pic next" aria-hidden="true"><img src="img/story-sky.webp" alt="" style="object-position:50% 48%"><em class="tag">Add $1 a day</em></span><b>Grow</b><small>Do more of what works</small></a>
+    </nav>
+  </div>
+  <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
+</section>
+
+<!-- 1. Create -->
+<section class="part" id="create">
+  <div class="wrap">
+    <div>
+      <h2><span class="dim">Create</span> an ad from one photo</h2>
+      <p>Add a photo and say how it should look. No photo? Just use words.</p>
+      <ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>Usually under a minute</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>30¢ or less a picture</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>No watermark</li></ul>
+    </div>
+    <div class="panel">
+      <div class="glass">
+        <div class="turn">
+          <figure class="from"><img src="img/story-desk.webp" alt="A perfume bottle on a messy desk"><figcaption>Your photo</figcaption></figure>
+          <i class="to" aria-hidden="true"></i>
+          <figure class="made"><img src="img/story-marble.webp" alt="The same bottle on white marble" style="object-position:50% 60%"><figcaption>Your ad</figcaption></figure>
+        </div>
+        <div class="choose"><p id="ask">Pick one to see</p><div role="group" aria-labelledby="ask" data-make></div></div>
+        <p class="sr" aria-live="polite" data-news></p>
+      </div>
+      <p class="fine">Examples made with AI, the before photos too.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Launch -->
+<section class="part" id="launch">
+  <div class="wrap">
+    <div>
+      <h2><span class="dim">Launch</span> it where people look</h2>
+      <p>Pick the shape that fits, download your ad and post it like any other picture.</p>
+      <p class="soon"><b>Coming soon</b>Posting straight from Dreamshot.</p>
+    </div>
+    <div class="panel">
+      <div class="glass">
+        <div class="shapes">
+          <figure><img src="img/story-night.webp" alt="The perfume ad as a square" loading="lazy" style="--r:1"><figcaption>Square<small>Feed and shop</small></figcaption></figure>
+          <figure><img src="img/story-night.webp" alt="The same ad, tall" loading="lazy" style="--r:.5625"><figcaption>Tall<small>Stories and reels</small></figcaption></figure>
+          <figure><img src="img/story-night-wider.webp" alt="The same ad, wide" loading="lazy" style="--r:1.778"><figcaption>Wide<small>YouTube and banners</small></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Track -->
+<section class="part" id="track">
+  <div class="wrap">
+    <div>
+      <h2><span class="dim">Track</span> which ad sells</h2>
+      <p>Connect your Instagram and Facebook ads to see what each one sold.</p>
+      <ul class="ticks"><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>We can see your ads, not change them</li><li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>We never see your password</li></ul>
+    </div>
+    <div class="panel">
+      <div class="glass"><div class="card">
+        <p class="total"><b>$686</b> sold from $280 in ads</p>
+        <ul class="ads"><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 62%"><div><b>Morning light</b><i class="meter" style="--v:1"></i></div><b>$392</b></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Marble</b><i class="meter" style="--v:0.5"></i></div><b>$196</b></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Warm sand</b><i class="meter" style="--v:0.25"></i></div><b>$98</b></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Midnight</b><i class="meter" style="--v:0"></i></div><b>$0</b></li></ul>
+      </div></div>
+      <p class="fine">Sample numbers. Each ad cost $70.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Grow -->
+<section class="part" id="grow">
+  <div class="wrap">
+    <div>
+      <h2><span class="dim">Grow</span> what’s working</h2>
+      <p>Get a clear next step for each ad, and the reason why. You decide what to do.</p>
+      <p class="soon"><b>Coming soon</b>Making the change with one tap. For now, you do it in Meta’s Ads Manager.</p>
+    </div>
+    <div class="panel">
+      <div class="glass"><div class="card">
+        <p class="total"><b>2 changes</b> to make this week</p>
+        <ul class="ads"><li><img src="img/story-sky.webp" alt="" loading="lazy" style="object-position:50% 62%"><div><b>Morning light</b><small>Sold 8, your best one</small></div><b>Add $1 a day</b></li><li><img src="img/story-night.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Midnight</b><small>Spent $70, sold nothing</small></div><b>Pause it</b></li><li><img src="img/story-marble.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Marble</b><small>Sold 4 so far</small></div><b class="leave">Leave it</b></li><li><img src="img/story-sand.webp" alt="" loading="lazy" style="object-position:50% 60%"><div><b>Warm sand</b><small>Sold 2, too early to tell</small></div><b class="leave">Leave it</b></li></ul>
+      </div></div>
+      <p class="fine">Sample advice, for the same four ads.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Extras -->
+<section class="extras" id="extras">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">Also</span> in Dreamshot</h2></header>
+    <div class="glass grid">
+      <article class="card"><div class="pic cut" aria-hidden="true"><img src="img/samples-sneaker.jpg" alt="" loading="lazy"><span><img src="img/samples-sneaker-cutout.webp" alt="" loading="lazy"></span></div><h3>Free photo tools</h3><p>Remove a background, sharpen a photo or fix the light. No sign-up.</p><a class="btn light small" href="/tools">Open the tools</a></article>
+      <article class="card"><div class="pic chat" aria-hidden="true"><p>An ad for my candle, please</p><img src="img/27-candle-cover.webp" alt="" loading="lazy" style="object-position:50% 46%"></div><h3>Works in Claude and ChatGPT</h3><p>Connect Dreamshot once, then ask for an ad right in your chat.</p><a class="btn light small" href="#connect">How to connect</a></article>
+      <article class="card"><div class="pic film" aria-hidden="true"><img src="img/28-sneaker-drop-cover.webp" alt="" loading="lazy"><img src="img/16-burger-cover.webp" alt="" loading="lazy"><img src="img/heels.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><h3>Video ads</h3><p>Turn the same product photo into a short video.</p><p class="later">Coming soon</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Why this and not another tool? The homepage compares with hiring someone or doing it yourself -->
+<section id="compare">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">Which tool</span> is right for you?</h2><p>They’re all good at something. Pick one to see how it differs.</p></header>
+    <div class="ring glass">
+      <article class="them"><div class="tabs" role="radiogroup" aria-label="Compare Dreamshot with"></div><h3 class="picked" aria-hidden="true"></h3><dl aria-live="polite"></dl></article>
+      <article class="us"><h3>Dreamshot</h3><dl><div><dt>Made for</dt><dd>Shop owners</dd></div><div><dt>Best at</dt><dd>Picture ads from one photo</dd></div><div><dt>To start</dt><dd>Add a photo and say how it should look</dd></div><div><dt>Pick it if</dt><dd>You want ads without learning a new tool</dd></div></dl></article>
+    </div>
+    <p class="fine">Based on each company’s own website, December 2026.</p>
+  </div>
+</section>
+
+<!-- Questions -->
+<section id="questions">
+  <div class="wrap">
+    <header class="head"><h2><span class="dim">Common</span> questions</h2></header>
+    <details name="q"><summary>Do I need to pay for ads?</summary><p>No. You can post your picture for free, like any other. Track and Grow are for paid ads on Instagram and Facebook that are set up to get purchases.</p></details>
+    <details name="q"><summary>Can Dreamshot spend my money?</summary><p>No. It can see what your ads spent and sold, but it can’t start, change or pause them. You pay Meta for showing your ads, not us.</p></details>
+    <details name="q"><summary>When will I know which ad is best?</summary><p>Give new ads at least a week. Suggestions look at your last 14 days, and tell you when it’s too early to say.</p></details>
+    <details name="q" id="connect"><summary>How do I connect Claude or ChatGPT?</summary><p>Add Dreamshot as a connector in your assistant’s settings, then sign in to approve it. It uses your credits to make ads, but it can’t buy more or see your payment details.</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap"><h2><span class="dim">Start with</span> one photo</h2><a class="btn" href="index.html#make">Make my ad</a><p class="fine">Plans from $19 a month, or $10 once. <a href="index.html#pricing">See pricing</a></p></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+    <a class="brand" href="index.html#home" aria-label="Dreamshot home"><i class="mark"></i>Dreamshot</a>
+    <div class="cols">
+      <div><h2><button type="button" aria-expanded="true" disabled>Explore</button></h2><div class="links"><a href="product.html">Product</a><a href="index.html#examples">Examples</a><a href="index.html#pricing">Pricing</a><a href="/tools">Free photo tools</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Learn</button></h2><div class="links"><a href="/guides/product-photos-with-your-phone">Take a good photo</a><a href="/guides/how-much-to-spend-on-ads">How much to spend</a><a href="/guides/picture-sizes">Picture sizes</a><a href="/learn">All guides and help</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Company</button></h2><div class="links"><a href="/about">About us</a><a href="/contact">Contact</a><a href="/affiliates">Affiliates</a></div></div>
+      <div><h2><button type="button" aria-expanded="true" disabled>Legal</button></h2><div class="links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/report">Report misuse</a></div></div>
+    </div>
+    </div>
+    <div class="foot"><p class="fine">Dreamshot. For adults 18 and over. Not affiliated with or endorsed by our AI providers or any model maker. Model names and logos are trademarks of their owners.</p></div>
+  </div>
+</footer>
+<div class="toast" role="status"></div>
+<script src="aurora.js?v=12272110"></script>
+<script src="system.js?v=12272110"></script>
+<script src="product.js?v=12272110"></script>
+</body>
+</html>

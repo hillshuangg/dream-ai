@@ -10,8 +10,10 @@ const toast = $('.toast'); let toastT;
 const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 3000); };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="/"]'); if (a) { e.preventDefault(); say('That page isn’t part of this preview.'); } });
 const top_ = $('.top'), bar = () => top_.classList.toggle('solid', scrollY > 12); addEventListener('scroll', bar, { passive: true }); bar();
-if (!$('#make')) top_.classList.add('past');   // no prompt box here, so the header button always shows
-/* the menu shows where you are */
+/* coming from another page to a section, like Pricing: land right on it. The smooth scroll gets lost while the page is still filling in */
+addEventListener('load', () => { const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && performance.getEntriesByType('navigation')[0]?.type === 'navigate') to.scrollIntoView({ behavior: 'instant' }); });
+/* the menu shows where you are: the page, or the section on the homepage */
+{ const page = l => l.pathname.replace(/\.html$/, ''); $$('.top nav a, #menu a, .cols a').forEach(a => { if (!a.hash && page(a) === page(location)) a.setAttribute('aria-current', 'page'); }); }
 { const links = $$('.top nav a').filter(a => a.getAttribute('href')[0] === '#' && $(a.hash)); const io = new IntersectionObserver(es => es.forEach(e => { const a = links.find(a => a.hash === '#' + e.target.id); e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54%' }); links.forEach(a => io.observe($(a.hash))); }
 $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover()));
 $$('.aura-pause').forEach((b, _, all) => b.addEventListener('click', () => {   // one switch for all motion, within reach wherever something moves
