@@ -56,6 +56,33 @@
   .tries i::after { translate: -1px 0; rotate: 45deg; } /* own: always sits on white */
 }
 
+/* ---- Any scene: the bottle holds still, a line passes over it and the world changes ---- */
+.any { position: relative; }
+.any h3 { position: absolute; z-index: 1; left: 24px; top: 24px; font-size: var(--t5); line-height: 1.15; letter-spacing: var(--tight); color: #fff; pointer-events: none; } /* own: always sits on a photo */
+.any h3 span { display: block; opacity: .8; }
+.any-view::after { content: ""; position: absolute; z-index: 3; inset: 0; background: radial-gradient(60% 90% at 0 0, rgb(8 14 32 / .72), rgb(8 14 32 / .5) 40%, transparent); } /* own: keeps the title readable on pale scenes */
+.any-view { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 2/1; border-radius: var(--r3); background: var(--scene); }
+.any-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.any-view img:is(.on, .was) { visibility: visible; }
+.any-view img.on { z-index: 1; }
+.any-view i { position: absolute; z-index: 2; inset: 0 auto 0 0; width: 2px; margin-left: -1px; background: #fff; opacity: 0; } /* own: always sits on a photo */
+.any-pick { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; display: flex; gap: 4px; padding: 4px; border-radius: var(--r2); background: rgb(8 14 32 / .72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); } /* own: always sits on a photo */
+.any-pick button { min-height: 44px; padding: 0 16px; border-radius: var(--r1); font-size: var(--t2); font-weight: 500; white-space: nowrap; color: #fff; transition: background .25s; } /* own: always sits on a photo */
+.any-pick button:hover { background: rgb(255 255 255 / .14); }
+.any-pick [aria-pressed=true], .any-pick [aria-pressed=true]:hover { background: #fff; color: #0a1638; } /* own: always sits on a photo */
+.any .aura-pause, .any .aura-pause:hover { top: 16px; bottom: auto; right: 16px; background: rgb(8 14 32 / .72); color: #fff; } /* own: always sits on a photo */
+@media (max-width: 760px) {
+  .any { display: grid; }
+  .any-view, .any .aura-pause { grid-area: 2/1; }
+  .any .aura-pause, .any .aura-pause:hover { position: relative; z-index: 1; top: 0; right: 0; place-self: start end; margin: 8px; }
+  .any h3 { position: static; margin-bottom: 16px; font-size: var(--t4); color: var(--text); }
+  .any h3 span { display: inline; opacity: 1; color: var(--soft); }
+  .any-view::after { display: none; }
+  .any-view { aspect-ratio: 1; }
+  .any-pick { position: static; translate: none; display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; }
+  .any-pick button { padding: 0 8px; text-align: center; justify-content: center; }
+}
+
 /* ---- How it works ---- */
 .stage { overflow: hidden; }
 .ad { position: absolute; left: calc(var(--x) * 1cqw - var(--w) * .5cqh); top: calc(var(--y) * 1cqh - var(--h) * .5cqh); width: calc(var(--w) * 1cqh); height: calc(var(--h) * 1cqh); --x: 69; --y: 50; --w: 66; --h: 82; border-radius: var(--r2); overflow: hidden; box-shadow: 0 26px 44px -24px var(--ad-shadow); transition: left .9s var(--ease), top .9s var(--ease), width .9s var(--ease), height .9s var(--ease), border-radius .9s, filter .5s; z-index: 2; }
@@ -194,9 +221,6 @@
 /* ---- Why ---- */
 .ui { position: absolute; inset: 0; pointer-events: none; }
 .ui em { position: absolute; padding: 8px 12px; border-radius: var(--r2); background: rgb(var(--tint) / .2); backdrop-filter: blur(14px); font-style: normal; font-size: var(--t2); font-weight: 500; }
-.find i { position: absolute; left: 17%; right: 17%; top: 34%; height: 27%; background: linear-gradient(#fff, #fff) 0 0/22px 1.5px, linear-gradient(#fff, #fff) 0 0/1.5px 22px, linear-gradient(#fff, #fff) 100% 0/22px 1.5px, linear-gradient(#fff, #fff) 100% 0/1.5px 22px, linear-gradient(#fff, #fff) 0 100%/22px 1.5px, linear-gradient(#fff, #fff) 0 100%/1.5px 22px, linear-gradient(#fff, #fff) 100% 100%/22px 1.5px, linear-gradient(#fff, #fff) 100% 100%/1.5px 22px; background-repeat: no-repeat; }
-.find em:nth-of-type(1) { left: 17%; top: calc(61% + 12px); }
-.find em:nth-of-type(2) { right: 9%; top: 27%; }
 .note b { display: block; font-weight: 500; }
 .note span { color: var(--soft); font-size: var(--t2); }
 .ui.bars i { width: 26px; height: 100%; border-radius: var(--r1); background: linear-gradient(0deg, #fff calc(var(--v) * 100%), rgb(var(--tint) / .22) 0); }
@@ -206,7 +230,6 @@
 .shot img:first-child { filter: url(#rush); }
 .shot img + img { opacity: .34; }
 .shot::before { content: ""; position: absolute; z-index: 1; inset: 0; mix-blend-mode: color; opacity: .78; }
-.c1 .shot::before { background: linear-gradient(200deg, #6f8fd0, #2b62b8); } /* own: photo tint */
 .c2 .shot::before { background: linear-gradient(200deg, #c55a3a, #7c3551); } /* own: photo tint */
 .c3 .shot::before { background: linear-gradient(200deg, #3f8fc0, #1b3c78); } /* own: photo tint */
 .cap { position: absolute; inset: auto 24px 22px; }
@@ -221,20 +244,12 @@
 .c3 .shot img { filter: brightness(.8); }
 .c3 .shot img:first-child { filter: url(#rush) brightness(.8); }
 .shot::after { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(rgb(var(--shade) / .5), transparent 34%, transparent 50%, rgb(var(--shade) / .6) 74%, rgb(var(--shade) / .9)); }
-.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.reasons article { position: relative; padding: 24px; border-radius: var(--r3); overflow: hidden; isolation: isolate; height: 480px; }
+.reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.reasons article { position: relative; padding: 24px; border-radius: var(--r3); overflow: hidden; isolation: isolate; height: 376px; }
 .reasons h3 { letter-spacing: var(--tight); font-size: var(--t4); line-height: 1.15; }
-@media (max-width: 1020px) {
-  .reasons { grid-template-columns: 1fr 1fr; }
-  .reasons article:last-child { grid-column: 1/-1; }
-}
 @media (max-width: 760px) {
   .reasons { grid-template-columns: 1fr; }
-  .reasons article { height: 376px; }
   .reasons article > .ui.bars { height: 120px; }
-  .find i { top: 30%; height: 24%; }
-  .find em:nth-of-type(1) { top: calc(54% + 8px); }
-  .find em:nth-of-type(2) { top: 23%; }
   .reasons article > .notes { padding-top: 0; }
 }
 

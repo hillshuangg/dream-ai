@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit | Dreamshot</title>
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="app.css?v=01040400">
+</head>
+<body data-page="edit">
+<canvas class="aurora" aria-hidden="true"></canvas>
+<main class="app wrap edit" id="main">
+<section class="talk" aria-label="Conversation">
+  <ol class="log" aria-live="polite"></ol>
+  <button type="button" class="chip log-open" aria-expanded="false"></button>
+  <div class="suggest" role="group" aria-label="Ideas"></div>
+  <form class="box" data-state="idle" novalidate><div class="kit" role="group" aria-label="What you’re changing" hidden></div><label class="sr" for="words">What should change?</label><div class="field"><textarea id="words" rows="1" maxlength="300" placeholder="What should change?" aria-describedby="make-note"></textarea></div><p id="make-note" role="status"></p><div class="bar"></div></form>
+</section>
+<section class="hold" aria-label="Your ad"><div><div class="shot"></div></div><div class="quick" role="group" aria-label="Free changes"></div><p class="point">Click any part to change it</p></section>
+</main>
+<script src="aurora.js?v=12272430"></script>
+<script src="app.js?v=01040400"></script>
+<script src="system.js?v=12272430"></script>
+<script src="prices.js?v=01040400"></script>
+<script src="edit.js?v=01040400"></script>
+</body>
+</html>

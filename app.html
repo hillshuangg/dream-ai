@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Create | Dreamshot</title>
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="app.css?v=01040400">
+</head>
+<body data-page="make">
+<canvas class="aurora" aria-hidden="true"></canvas>
+<main id="main">
+<section class="hero">
+  <canvas class="aura" data-aura="hero" data-dark aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>What are you selling today?</h1>
+    <form class="box" data-state="idle" novalidate>
+      <div class="kit" role="group" aria-label="What you added" hidden></div>
+      <label class="sr" for="words">Describe the ad you want</label>
+      <div class="field"><textarea id="words" rows="2" maxlength="600" aria-describedby="make-note"></textarea><p class="ghost" aria-hidden="true"><span></span></p></div>
+      <p id="make-note" role="status"></p>
+      <div class="bar"></div>
+      <input class="sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+    </form>
+    <div class="save-to" hidden></div>
+    <div class="tries" role="group" aria-labelledby="try"><p id="try">No photo yet? Try one of ours, free</p><div><button type="button" data-try="loft" aria-label="Try the furnished loft example"><img src="img/loft-before.jpg" alt="" style="object-position:50% 70%"><img src="img/loft-after.jpg" alt="" style="object-position:50% 74%"></button><button type="button" data-try="perfume" aria-label="Try the perfume example"><img src="img/story-desk.webp" alt="" style="object-position:50% 50%"><img src="img/story-sky.webp" alt="" style="object-position:50% 62%"></button><button type="button" data-try="room" aria-label="Try the living room example"><img src="img/room-before.jpg" alt="" style="object-position:50% 62%"><img src="img/room-after.jpg" alt="" style="object-position:50% 62%"></button></div></div>
+  </div>
+  <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
+</section>
+<div class="app wrap">
+  <section class="recent" hidden><div class="row-head"><h2>Your projects</h2><a class="quiet" href="projects.html">See all</a></div><div class="folders"></div></section>
+  <section class="starts"><div class="row-head"><h2>Start from a template</h2><a class="quiet" href="templates.html">See all</a></div><div class="ideas"></div></section>
+</div>
+</main>
+<script src="aurora.js?v=12272430"></script>
+<script src="app.js?v=01040400"></script>
+<script src="system.js?v=12272430"></script>
+<script src="aura.js?v=01040400"></script>
+<script src="looks.js?v=01040400"></script>
+<script src="starts.js?v=01040400"></script>
+<script src="prices.js?v=01040400"></script>
+<script src="create.js?v=01040400"></script>
+</body>
+</html>

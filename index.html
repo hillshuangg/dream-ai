@@ -14,7 +14,7 @@
 <link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
 <link rel="stylesheet" href="system.css?v=12272430">
-<link rel="stylesheet" href="home.css?v=12272430">
+<link rel="stylesheet" href="home.css?v=12303004">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
     </nav>
     <div class="top-end">
       <button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
-      <a class="signin" href="/login">Sign in</a>
+      <a class="signin" href="login.html">Sign in</a>
       <a class="btn small" href="#make">Make my ad</a>
       <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><i></i></button>
     </div>
   </div>
 </header>
 <div id="menu" popover>
-  <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a><a href="/login">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
+  <a href="product.html">Product</a><a href="examples.html">Examples</a><a href="pricing.html">Pricing</a><a href="learn.html">Learn</a><a href="login.html">Sign in</a><button class="theme" type="button"><svg class="i sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/></svg><svg class="i moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/></svg><span></span></button>
 </div>
 
 <svg class="sr" aria-hidden="true"><filter id="rush" x="-20%" width="140%"><feGaussianBlur stdDeviation="13 1"/></filter></svg>
@@ -127,11 +127,17 @@
   </div>
 </section>
 
-<!-- 4. Why you? -->
+<!-- 4. Why you? The biggest reason comes first and largest. The bottle is in the same spot in all four pictures, so only the world around it moves. Keep it that way if you swap a picture -->
 <section id="why">
   <div class="wrap">
     <header class="head"><h2><span class="dim">Why</span> Dreamshot</h2><p>Built for shop owners, not film crews.</p></header>
-    <div class="reasons"><article class="c1"><div class="shot" aria-hidden="true"><img src="img/28-sneaker-drop-cover.webp" alt=""><img src="img/28-sneaker-drop-cover.webp" alt=""></div><h3><span>No studio,</span> just a photo</h3><div class="ui find" aria-hidden="true"><i></i><em>Your sneaker</em><em>Any background</em></div><div class="cap"><p>A few plain words do the rest. You don’t have to pick an AI model.</p></div></article><article class="c2"><div class="shot" aria-hidden="true"><img src="img/27-candle-cover.webp" alt=""><img src="img/27-candle-cover.webp" alt=""></div><h3><span>No surprises,</span> see the price</h3><div class="ui notes" aria-hidden="true"><p class="note"><b>This ad costs 30¢ or less</b><span>Before you press</span></p><p class="note"><b>That one didn’t work</b><span>Your credits are back</span></p></div><div class="cap"><p>What you see is what you pay. We add no extra fees.</p></div></article><article class="c3"><div class="shot" aria-hidden="true"><img src="img/city.webp" alt=""><img src="img/city.webp" alt=""></div><h3><span>No guessing,</span> know your best ad</h3><div class="ui bars" aria-hidden="true"><i style="--v:.96"></i><i style="--v:.5"></i><i style="--v:.27"></i><i style="--v:.1"></i><em>Best seller</em></div><div class="cap"><p>See which ad brings in sales, then make more like it.</p></div></article></div>
+    <div class="any">
+      <h3><span>Your product.</span> Any scene.</h3>
+      <div class="any-view" role="img" aria-label="One perfume bottle that stays the same while the scene around it changes"><img class="on" src="img/scene-marble.webp" alt="" width="2000" height="980"><img src="img/scene-night.webp" alt="" width="2000" height="980"><img src="img/scene-sand.webp" alt="" width="2000" height="980"><img src="img/scene-sky.webp" alt="" width="2000" height="980"><i></i></div>
+      <div class="any-pick" role="group" aria-label="Pick a scene"><button type="button" aria-pressed="true">White marble</button><button type="button" aria-pressed="false">Midnight blue</button><button type="button" aria-pressed="false">Warm sand</button><button type="button" aria-pressed="false">Morning light</button></div>
+      <button class="aura-pause" type="button" aria-pressed="false" aria-label="Pause the motion"><i></i></button>
+    </div>
+    <div class="reasons"><article class="c2"><div class="shot" aria-hidden="true"><img src="img/27-candle-cover.webp" alt=""><img src="img/27-candle-cover.webp" alt=""></div><h3><span>No surprises,</span> see the price</h3><div class="ui notes" aria-hidden="true"><p class="note"><b>This ad costs 30¢ or less</b><span>Before you press</span></p><p class="note"><b>That one didn’t work</b><span>Your credits are back</span></p></div><div class="cap"><p>What you see is what you pay. We add no extra fees.</p></div></article><article class="c3"><div class="shot" aria-hidden="true"><img src="img/city.webp" alt=""><img src="img/city.webp" alt=""></div><h3><span>No guessing,</span> know your best ad</h3><div class="ui bars" aria-hidden="true"><i style="--v:.96"></i><i style="--v:.5"></i><i style="--v:.27"></i><i style="--v:.1"></i><em>Best seller</em></div><div class="cap"><p>See which ad brings in sales, then make more like it.</p></div></article></div>
     <div class="versus" id="compare">
       <h3><span class="dim">Compared with</span> other ways to make ads</h3>
       <div class="ring glass">
@@ -214,6 +220,6 @@
 <script src="system.js?v=12272430"></script>
 <script src="looks.js?v=12272430"></script>
 <script src="prices.js?v=12272430"></script>
-<script src="home.js?v=12272430"></script>
+<script src="home.js?v=12303002"></script>
 </body>
 </html>

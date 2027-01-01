@@ -153,6 +153,22 @@
   line.textContent = IDEA[SAYS[0]].words; type(line.textContent.length);
 }
 
+/* ---- Any scene: keeps going round while you can see it. A press gives that scene longer, and the pause button stops it ---- */
+{
+  const box = $('.any'), imgs = $$('.any-view img', box), line = $('.any-view i', box), btns = $$('.any-pick button', box), HOLD = 2200, WIPE = { duration: 1400, easing: 'cubic-bezier(.65, 0, .35, 1)' };
+  let now = 0, seen = false, timer = 0, moves = [];
+  const show = i => {
+    if (i === now) return;
+    moves.forEach(m => m.finish()); imgs.forEach((m, k) => { m.classList.toggle('was', k === now); m.classList.toggle('on', k === i); });
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); now = i;
+    moves = motion ? [imgs[i].animate({ clipPath: ['inset(0 100% 0 0)', 'inset(0 0 0 0)'] }, WIPE), line.animate({ left: ['0%', '100%'], opacity: [1, 1] }, WIPE)] : [];
+  };
+  const wait = (hold = HOLD) => { clearTimeout(timer); if (motion && seen) timer = setTimeout(() => { show((now + 1) % imgs.length); wait(HOLD + WIPE.duration); }, hold); };
+  btns.forEach((b, i) => b.addEventListener('click', () => { show(i); wait(6000); }));
+  document.addEventListener('motion', () => wait());
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }, { threshold: .4 }).observe(box);
+}
+
 /* ---- 3. How it works: one ad that never leaves the stage. Every step asks for one pick. ---- */
 {
   const ride = $('.ride'), items = $$('.steps li', ride), box = $('[data-choices]', ride), ask = $('#ask'), news = $('[data-news]', ride), imgs = $$('.ad img', ride);

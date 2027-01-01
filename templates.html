@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Templates | Dreamshot</title>
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="img/mona.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* set before the page paints, so it never flashes */ { const t = new URLSearchParams(location.search).get('theme'); let s; try { s = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = (t || s) === 'light' ? 'light' : 'dark'; }</script>
+<link rel="stylesheet" href="system.css?v=12272430">
+<link rel="stylesheet" href="app.css?v=01040400">
+</head>
+<body data-page="templates">
+<canvas class="aurora" aria-hidden="true"></canvas>
+<main class="app wrap" id="main">
+<div class="bar-row"><h1>Templates</h1><div class="find"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="m13 13 4 4"/></svg><input class="input" type="search" aria-label="Search templates" placeholder="Search"></div></div>
+<div class="tabs" role="group" aria-label="Kind of template"></div>
+<div class="kinds" role="group" aria-label="Kind of business"></div>
+<div data-list></div>
+</main>
+<script src="aurora.js?v=12272430"></script>
+<script src="app.js?v=01040400"></script>
+<script src="system.js?v=12272430"></script>
+<script src="looks.js?v=01040400"></script>
+<script src="starts.js?v=01040400"></script>
+<script src="templates.js?v=01040400"></script>
+</body>
+</html>

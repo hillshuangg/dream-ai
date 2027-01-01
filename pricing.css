@@ -25,14 +25,3 @@
   .offers { grid-template-columns: minmax(0, 1fr); }
   .with .ticks { display: grid; gap: 8px; }
 }
-
-/* ---- How many sales pay for it ---- */
-.sum-up { margin: 24px 0 0; }
-.sum-up div { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
-.sum-up dt { color: var(--soft); }
-.sum-up dd { margin: 0; font-weight: 500; }
-.tips span { width: 100%; color: var(--soft); }
-.tips button { min-height: 44px; padding: 0 16px; border-radius: var(--r2); font-weight: 500; box-shadow: 0 0 0 1px var(--line); background: var(--glass); }
-.tips button[aria-pressed=true] { background: var(--btn); color: var(--on-btn); }
-.tips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tips:not(:empty) { margin-top: 8px; }
