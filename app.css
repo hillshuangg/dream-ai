@@ -96,7 +96,12 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 .top .edit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .edit-top .title { flex: 1; font-size: var(--t4); }
 .edit-top .title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.edit-top .title a { min-width: 0; color: var(--text); }
+.edit-top .title a { min-width: 0; max-width: calc(100% + 12px); margin-left: -12px; color: var(--text); }
+.edit-top [data-save] .i { display: none; }
+.edit-top h1 { min-width: 0; font-size: inherit; letter-spacing: inherit; }
+.saved { flex: none; display: flex; align-items: center; gap: 4px; font-size: var(--t1); letter-spacing: 0; color: var(--soft); }
+.saved .i { height: 16px; }
+.saved.now .i { opacity: .3; }
 .edit-top .chip { width: 44px; padding: 0; justify-content: center; }
 .dots { fill: currentColor; stroke: none; }
 .edit-top .menu { left: auto; right: 0; min-width: 240px; }
@@ -110,7 +115,6 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 .steps :disabled { opacity: .35; pointer-events: none; }
 .hold { position: relative; z-index: 7; display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 0; container-type: size; }
 .quick { position: absolute; top: 50%; left: calc(50% + min(100cqw - 224px, (100cqh - 64px) * var(--r)) / 2 + 16px); translate: 0 -50%; display: grid; gap: 4px; padding: 8px; border-radius: var(--r3); background: var(--panel); box-shadow: var(--edge); backdrop-filter: var(--frost); transition: opacity .3s; }
-.quick::before { content: "Free"; text-align: center; font-size: var(--t1); color: var(--soft); }
 .quick .pick > button { display: grid; justify-items: center; align-content: center; gap: 4px; width: 72px; height: 64px; border-radius: var(--r2); font-size: var(--t1); font-weight: 500; }
 .quick .pick > button:is(:hover, [aria-expanded=true]) { background: rgb(var(--tint) / .14); }
 .quick .menu, .quick .menu.up { top: 0; bottom: auto; left: calc(100% + 16px); }
@@ -154,6 +158,8 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 .kept a { color: var(--text); text-underline-offset: 3px; }
 .kept button { min-height: 32px; padding: 0 8px; border-radius: var(--r1); font-weight: 500; color: var(--text); }
 .kept button:hover { background: var(--glass); }
+.kept [data-keep] { margin-left: -8px; }
+.you img { display: block; width: 96px; height: 96px; margin: 0 0 4px auto; border-radius: var(--r2); }
 .wait { display: flex; align-items: center; gap: 12px; }
 .wait .mark { width: 24px; animation: pulse .9s infinite alternate; }
 .log-open { display: none; }
@@ -395,6 +401,7 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
   .edit { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 8px; min-height: 560px; padding-block: 0 16px; }
   .talk { order: 1; flex-flow: row wrap; align-items: center; }
   .talk .box { flex: 0 0 100%; }
+  .talk .slot-add { width: auto; }
   .log-open { display: flex; flex: none; color: var(--text); }
   .log-open .i { rotate: 180deg; }
   .log-open[aria-expanded=true] .i { rotate: 0deg; }
@@ -432,13 +439,17 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
   .edit-top :is([data-credits], .me) { display: none; }
   .top .edit-top { gap: 0; }
   [data-redo] { display: none; }
+  .edit-top .title { gap: 0; }
+  .edit-top .title a { gap: 4px; }
+  .saved .i, [data-save] span { display: none; }
+  .edit-top [data-save] { width: 44px; padding: 0; }
+  .edit-top [data-save] .i { display: block; }
   .edit-top .btn { margin-left: 8px; }
   .edit-top .title { font-size: var(--t3); letter-spacing: var(--snug); }
   .edit-top .pick { position: relative; }
   .hold { flex-direction: column; gap: 8px; container-type: normal; }
   .hold > div:first-child { flex: 1; width: 100%; height: auto; min-height: 0; }
   .quick { position: relative; inset: auto; translate: none; display: flex; align-items: center; width: 100%; padding: 4px; }
-  .quick::before { padding-inline: 12px 4px; }
   .quick .pick { flex: 1; }
   .quick .pick > button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; font-size: var(--t2); }
   .quick .menu, .quick .menu.up { top: auto; bottom: calc(100% + 8px); left: 0; right: 0; width: auto; }

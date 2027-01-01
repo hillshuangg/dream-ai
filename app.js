@@ -157,10 +157,10 @@ const folder = p => {
 {
   const here = document.body.dataset.page, nav = [['app.html', 'make', 'Create'], ['templates.html', 'templates', 'Templates'], ['projects.html', 'projects', 'Projects'], ['results.html', 'results', 'Results']].map(([h, i, n]) => `<a href="${h}"${here === i ? ' aria-current="page"' : ''}>${icon(i)}<span>${n}</span></a>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main">Skip to content</a>
-  <header class="top">${here === 'edit' ? `<div class="wrap edit-top"><h1 class="title"><a class="quiet">${icon('back')}<span></span></a></h1>
+  <header class="top">${here === 'edit' ? `<div class="wrap edit-top"><div class="title"><h1><a class="quiet">${icon('back')}<span></span></a></h1><small class="saved">${icon('tick')}<span>Saved</span></small></div>
     <div class="steps" role="group" aria-label="History"><button type="button" class="quiet" data-undo aria-label="Undo">${icon('undo')}</button><button type="button" class="quiet" data-redo aria-label="Redo">${icon('redo')}</button></div>
     <div class="pick"><button type="button" class="chip" data-menu aria-expanded="false" aria-label="More"><svg class="i dots" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.600"/><circle cx="10" cy="10" r="1.600"/><circle cx="16" cy="10" r="1.600"/></svg></button><div class="menu" hidden><button type="button" data-close data-sharp><span>Make it extra sharp<small>50 credits</small></span></button><button type="button" data-close data-move>Move to another project</button><button type="button" data-close data-copy>Save as a separate ad</button><p>Free tools</p><a href="/tools/remove-background">Remove background</a><a href="/tools/upscale">Make it bigger</a><button type="button" data-bin>Delete this ad</button></div></div>
-    <a class="btn small" data-save download>Download</a>` : `<div class="wrap">
+    <a class="btn small" data-save download aria-label="Download">${icon('down')}<span>Download</span></a>` : `<div class="wrap">
     <a class="brand" href="app.html" aria-label="Dreamshot"><i class="mark"></i><span>Dreamshot</span></a>
     <nav aria-label="Main">${nav}</nav>`}
     <div class="top-end"><a class="btn light small" href="account.html" data-credits></a><button class="me" type="button" popovertarget="me" aria-label="Your account">M</button></div>
