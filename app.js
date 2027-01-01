@@ -5,7 +5,7 @@ const ICON = {
   down: '<path d="M10 3v9.500M6 9l4 4 4-4M3.500 16.500h13"/>', x: '<path d="m6 6 8 8M14 6l-8 8"/>', back: '<path d="m12 5-5 5 5 5"/>', next: '<path d="m8 5 5 5-5 5"/>', open: '<path d="m6 8 4 4 4-4"/>', bin: '<path d="M4 5.500h12M8 5.500V3.800h4v1.700M5.500 5.500l.7 11h7.600l.7-11"/>', look: '<circle cx="9" cy="9" r="5.500"/><path d="m13 13 4 4"/>',
   redo: '<path d="M16 8H8a4 4 0 0 0 0 8h4M13 4.500 16.500 8 13 11.500"/>', results: '<path d="M4 16v-5M10 16V4M16 16V8.500"/>', size: '<path d="M3.500 7.500v-4h4M16.500 12.500v4h-4M3.500 3.500l5 5M16.500 16.500l-5-5"/>', link: '<path d="M8.500 11.500a3 3 0 0 0 4.300 0l2.700-2.700a3 3 0 0 0-4.300-4.300l-1 1M11.500 8.500a3 3 0 0 0-4.300 0l-2.700 2.700a3 3 0 0 0 4.300 4.300l1-1"/>', tick: '<path d="m4.500 10.500 3.500 3.500 7.500-8"/>',
   aim: '<circle cx="10" cy="10" r="6"/><path d="M10 2v4M10 14v4M2 10h4M14 10h4"/>',
-  spark: '<path d="M10 3l1.700 5.300L17 10l-5.300 1.700L10 17l-1.700-5.300L3 10l5.300-1.700z"/>', words: '<path d="M4 5.500V4h12v1.500M10 4v12M7.500 16h5"/>', undo: '<path d="M4 8h8a4 4 0 0 1 0 8H8M7 4.500 3.500 8 7 11.500"/>',
+  words: '<path d="M4 5.500V4h12v1.500M10 4v12M7.500 16h5"/>', undo: '<path d="M4 8h8a4 4 0 0 1 0 8H8M7 4.500 3.500 8 7 11.500"/>',
   sun: '<circle cx="10" cy="10" r="3.500"/><path d="M10 2v1.800M10 16.200V18M2 10h1.800M16.200 10H18M4.300 4.300l1.300 1.300M14.400 14.400l1.300 1.300M4.300 15.700l1.300-1.300M14.400 5.600l1.300-1.300"/>', moon: '<path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/>',
 };
 const icon = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 20 20" aria-hidden="true">${ICON[n]}</svg>`;
@@ -27,10 +27,9 @@ const RULES = {
 };
 const TRY = { perfume: ['Put it in an archway', 'On white marble', 'Come in closer', 'Make it night'], sneaker: ['Kick up some dust', 'Put it on the street', 'On bare concrete'] };
 /* What the AI would send back: the version it starts from, plus the changes. Each version is kept */
-const change = (id, from, { text = '', look, size, words }) => {
-  const v = { ...from, note: text || [look, words && `“${words}”`, size].filter(Boolean).join(', ') || 'First version', size: size || from.size, words: words ?? from.words };
+const change = (id, from, { text = '', size, words }) => {
+  const v = { ...from, note: text || [words && `“${words}”`, size].filter(Boolean).join(', ') || 'First version', size: size || from.size, words: words ?? from.words };
   const set = n => { const l = looksOf(id).find(l => l.n === n); if (!l) return; v.look = n; if (l.fx) v.fx = l.fx; else Object.assign(v, { fx: '', at: l.at, ink: l.ink, img: l.tall }); };
-  if (look) set(look);
   const hit = text && RULES[id]?.find(([r]) => r.test(text)), mood = text && !hit && MOODS.find(m => new RegExp(m.n, 'i').test(text));
   if (hit) hit[1].includes('.') ? Object.assign(v, { img: hit[1], look: 'Sky', fx: '', at: '', ink: 'dark' }) : set(hit[1]); else if (mood) v.fx = mood.fx; else if (text) v.sample = true;
   const l = LOOKS.perfume.find(l => l.tall === v.img || l.wide === v.img), r = SIZES.find(s => s.n === v.size).r; if (l) { v.img = r >= 1 ? l.wide : l.tall; v.at = r >= 1 ? '' : l.at; }
@@ -134,7 +133,6 @@ document.addEventListener('keydown', e => {
 });
 const pick = (id, sign, label, body, cls = '') => `<div class="pick" data-pick="${id}"><button type="button" class="chip" data-menu aria-expanded="false">${sign}<span>${label}</span>${icon('open')}</button><div class="menu ${cls}" hidden>${body}</div></div>`;
 const sizeMenu = now => SIZES.map(s => `<button type="button" data-close data-size="${s.n}" aria-checked="${s.n === now}" role="menuitemradio"><i class="shape" style="--r:${s.r}"></i><span>${s.n}<small>${s.for}</small></span></button>`).join('');
-const lookMenu = (id, now, img) => looksOf(id).map(l => `<button type="button" data-close data-look="${l.n}" aria-pressed="${l.n === now}">${face(l.fx ? { ...img, fx: l.fx } : { img: l.tall, at: l.at || '50% 60%' })}${l.n}</button>`).join('');
 
 /* ---- The room takes its color from the picture ---- */
 const glow = v => {

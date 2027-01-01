@@ -70,10 +70,6 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
 .menu button > img { width: 36px; height: 36px; border-radius: var(--r1); background: rgb(var(--tint) / .1); }
 .menu button > img.cut { object-fit: contain; }
 .flip { rotate: 180deg; }
-.menu.thumbs { display: grid; grid-template-columns: repeat(4, 84px); gap: 8px; }
-.menu.thumbs button { display: block; min-height: 0; padding: 4px 4px 8px; border-radius: var(--r2); text-align: center; font-size: var(--t1); }
-.menu.thumbs button > img { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 4px; border-radius: var(--r1); }
-.menu.thumbs [aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--text); }
 .menu.say { width: 320px; padding: 16px; }
 .menu.say label { font-weight: 500; }
 .menu.say > div { display: flex; gap: 8px; margin-top: 8px; }
@@ -430,7 +426,6 @@ body { min-height: 100dvh; display: flex; flex-direction: column; }
   .tries > div { gap: 8px; }
   .tries button { grid-template-columns: 1fr; }
   .tries img { height: auto; aspect-ratio: 4/3; }
-  .menu.thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .row-head { margin-top: 40px; }
   .folders, .recent .folders { gap: 24px 8px; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
